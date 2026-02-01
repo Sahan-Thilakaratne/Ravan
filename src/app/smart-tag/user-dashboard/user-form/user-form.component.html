@@ -1,0 +1,148 @@
+<h1 mat-dialog-title class="dialog-title">{{ isEditMode ? 'Edit User' : 'Add User' }}</h1><form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+
+    
+    <!-- First Name -->
+    <mat-form-field>
+      <mat-label>First Name</mat-label>
+      <input matInput formControlName="cFirstName">
+    </mat-form-field>
+
+    <!-- Last Name -->
+    <mat-form-field>
+      <mat-label>Last Name</mat-label>
+      <input matInput formControlName="cLastName">
+    </mat-form-field>
+
+    <!-- Username -->
+    <mat-form-field>
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username">
+    </mat-form-field>
+
+    <!-- Password -->
+    <mat-form-field>
+      <mat-label>Password</mat-label>
+      <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+      <button mat-button matSuffix type="button" (click)="togglePasswordVisibility()">
+        {{hidePassword ? 'Show' : 'Hide'}}
+      </button>
+    </mat-form-field>
+
+    <!-- Profile Dropdown -->
+    <mat-form-field>
+      <mat-label>Profile</mat-label>
+      <mat-select formControlName="nProfileID" (selectionChange)="onProfileChange($event)">
+        <mat-option *ngFor="let profile of profiles" [value]="profile.nProfileID">
+          {{ profile.cProfileName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+<!-- Role -->
+<mat-form-field>
+  <mat-label>Role</mat-label>
+  <mat-select formControlName="roleObj"> 
+    <mat-option *ngFor="let role of allRoles" [value]="role">
+      {{ role.RoleName }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+    <!-- Lead Role -->
+<!-- Lead Role -->
+<mat-form-field>
+  <mat-label>Lead Role</mat-label>
+  <mat-select formControlName="leadRole">
+    <mat-option *ngFor="let role of allLeadRoles" [value]="role">
+      {{ role.cRoleName }}
+    </mat-option>
+  </mat-select>
+</mat-form-field>
+
+    <!-- Email -->
+    <mat-form-field>
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="cEmail">
+    </mat-form-field>
+
+    <!-- EPF Number -->
+    <!-- <mat-form-field>
+      <mat-label>EPF Number</mat-label>
+      <input matInput formControlName="nEPF">
+    </mat-form-field> -->
+
+ <!-- EPF-->
+<mat-form-field>
+  <mat-label>EPF Number</mat-label>
+  <input
+    type="text"
+    id="efpNumber"
+    formControlName="nEPF"
+    matInput
+    [matAutocomplete]="auto"
+  />
+  <button
+    mat-icon-button
+    *ngIf="userForm.get('nEPF')?.value"
+    matSuffix
+    (click)="clearEpfNumber()"
+  >
+    <mat-icon>clear</mat-icon>
+  </button>
+  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)" (closed)="onAutocompleteClosed()">
+    <mat-option *ngFor="let employee of filteredEfpNumbers | async" [value]="employee.nEpf.trim()">
+      {{ employee.nEpf.trim() }}
+    </mat-option>
+  </mat-autocomplete>
+</mat-form-field>
+
+    <!-- Extension -->
+    <mat-form-field>
+      <mat-label>Extension</mat-label>
+      <input matInput type="tel" formControlName="cExtention">
+    </mat-form-field>
+
+    <!-- Mobile Number -->
+    <mat-form-field>
+      <mat-label>Mobile Number</mat-label>
+      <input matInput type="tel" formControlName="cMobileNo">
+    </mat-form-field>
+
+    <!-- Factory Number -->
+    <mat-form-field>
+      <mat-label>Factory Number</mat-label>
+      <mat-select formControlName="cFtyCd">
+        <mat-option value="SFL">SFL</mat-option>
+        <!-- Add more options as needed -->
+      </mat-select>
+    </mat-form-field>
+
+    <!-- Slide Toggles -->
+    <div class="slide-toggle-container">
+      <mat-slide-toggle formControlName="bSms">SMS Enabled</mat-slide-toggle>
+      <mat-slide-toggle formControlName="bActive">Active</mat-slide-toggle>
+    </div>
+
+    
+  </div>
+
+  <div class="user-form-actions">
+    <div class="button-group">
+      <button type="button" (click)="onClose()" class="action-button close-button">
+        Close
+      </button>
+      <button type="submit" [disabled]="userForm.invalid || !userForm.dirty" class="action-button submit-button">
+        {{ isEditMode ? 'Save' : 'Submit' }}
+      </button>
+    </div>
+  
+    <div *ngIf="userForm.invalid || !userForm.dirty" class="form-messages">
+      <p *ngIf="userForm.invalid" class="message invalid">Form is invalid.</p>
+      <p *ngIf="!userForm.dirty" class="message no-change">No changes made to the form.</p>
+    </div>
+  </div>
+  
+  
+  
+</form>

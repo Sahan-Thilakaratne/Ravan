@@ -1,0 +1,107 @@
+.line-details-card {
+  padding: 24px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  /* box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+.card-title {
+  font-size: 24px;
+  color: black;
+  /* margin-bottom: 8px; */
+}
+
+.section-header {
+  /* font-weight: bold; */
+  font-size: 18px;
+  /* margin-top: 8px; */
+  color: #888;
+  padding: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+
+ 
+}
+
+.submit-button {
+  display: flex;
+  justify-content: center;
+  color: #0697a1;
+  
+}
+
+@media (max-width: 1200px) {
+  .general-details, .hourly-data, .additional-metrics {
+    fxFlex: 1 1 30%;
+  }
+}
+
+@media (max-width: 768px) {
+  .general-details, .hourly-data, .additional-metrics {
+    fxFlex: 1 1 45%;
+  }
+
+  .section-header {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .general-details, .hourly-data, .additional-metrics {
+    fxFlex: 1 1 100%;
+  }
+
+  .submit-button {
+    /* margin-top: 16px; */
+  }
+}
+
+.custom-placeholder .mat-form-field-label {
+  font-size: 14px; /* Change to your desired font size */
+  margin-bottom: 0 !important;
+}
+
+:host ::ng-deep .custom-placeholder .mat-form-field-label {
+  font-size: 13px;
+  line-height: 1.6;
+  transform: translateY(0.2em);
+  margin-bottom: 0 !important;
+}
+
+.custom-placeholder .mat-form-field-label {
+  font-size: 14px;
+  margin-bottom: 0px;
+  margin-bottom: 0 !important;
+}
+
+.custom-placeholder.mat-form-field-appearance-outline .mat-form-field-outline {
+  margin-bottom: 0 !important;
+}
+
+
+.section-header {
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.additional-metrics{
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.custom-placeholder{
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.hourly-data {
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
+
+.line-detail-submit{
+  background-color: #0697A1;
+  color: white;
+}

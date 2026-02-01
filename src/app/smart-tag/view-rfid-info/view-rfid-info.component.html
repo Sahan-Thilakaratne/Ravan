@@ -1,0 +1,83 @@
+<h1 mat-dialog-title>Check RFID</h1>
+<div mat-dialog-content>
+  <div class="upper-row">
+    <div class="custom-form-field">
+      <label class="custom-label" for="custom-input">RFID No</label>
+      <input
+        #rfidInput
+        type="text"
+        id="rfid-number"
+        value="{{ rfidNumber }}"
+        (keyup)="onChangeRFID($event)"
+        class="custom-input"
+        placeholder="Enter RFID number"
+        (keydown.enter)="submitRFID()"
+        autocomplete="false"
+      />
+    </div>
+
+    <button
+      class="clear-button"
+      mat-stroked-button
+      color="primary"
+      (click)="clearRFID()"
+    >
+      Clear RFID
+    </button>
+  </div>
+  <div class="divider"></div>
+  <div class="column-set">
+    <div class="left-column">
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Style No</label>
+        <input
+          type="text"
+          value="{{ styleNo }}"
+          class="custom-input"
+          disabled
+        />
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Cut No</label>
+        <input type="text" value="{{ cutNo }}" class="custom-input" disabled />
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Lay No</label>
+        <input type="text" value="{{ layNo }}" class="custom-input" disabled />
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Quantity</label>
+        <input type="text" value="{{ qty }}" class="custom-input" disabled />
+      </div>
+    </div>
+    <div class="right-column">
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Factory</label>
+        <input
+          type="text"
+          value="{{ factory }}"
+          class="custom-input"
+          disabled
+        />
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Cut Year</label>
+        <input
+          type="text"
+          value="{{ cutYear }}"
+          class="custom-input"
+          disabled
+        />
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Bundle No</label>
+        <input
+          type="text"
+          value="{{ bundleNumber }}"
+          class="custom-input"
+          disabled
+        />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+
+<div class="dialog-header">
+  <h1 mat-dialog-title>Assign RFID</h1>
+  <button #clsbtn mat-button [mat-dialog-close]="true" id="cancel-btn" autofocus="false">Close</button>
+</div>
+<br>
+<div class="progress-indicator">
+<mat-slide-toggle id="filter-enable" [(ngModel)]="filterEnabled" (change)="onToggleChange($event)">
+ <p id="filter-text">{{filterText}}</p> 
+</mat-slide-toggle>
+  <p class="progress-text">Remaining Count : {{remainBundles}}</p> 
+  <p class="progress-text">Bundle Count : {{bundleCountToBeAssign}}</p> 
+  <p class="progress-text">Progress {{progress}} %</p>
+</div>
+  <mat-progress-bar mode="determinate" value="{{progress}}" class="prog-bar"></mat-progress-bar>
+
+<div mat-dialog-content  class="custom-dialog-content"> 
+  <div class="column-set">
+  <div class="left-column">
+    <div class="custom-form-field">
+      <label class="custom-label" for="custom-input">Cut No</label>
+      <input type="text" value="{{cutNumber}}" class="custom-input" disabled (click)="focusRFIDInput($event)" >
+    </div>
+    <div class="custom-form-field">
+      <label class="custom-label" for="custom-input">Bundle No</label>
+      <input type="text" value="{{bundleNumber}}" class="custom-input" disabled >
+    </div>
+    <div class="custom-form-field">
+      <label class="custom-label" for="custom-input">RFID No</label>
+      <input #rfidInput type="text" value="{{rfidNumber}}" class="custom-input" (keydown.enter)="submitRFID()" (keyup)="onChangeRFID($event)" placeholder="Enter RFID number">
+    </div>
+  </div>
+  <div class="right-column">
+    <div class="custom-form-field">
+      <label class="custom-label" for="custom-input">Lay No</label>
+      <input type="text" value="{{layNumber}}" class="custom-input" disabled >
+    </div>
+      <div class="custom-text-field">
+              <button (click)="decrement()" class="spinner-btn">-</button>
+              <span class="spinner-text">{{ tagSerial }}</span>
+              <button (click)="increment()" class="spinner-btn">+</button>
+      </div>
+      <div class="custom-form-field">
+        <label class="custom-label" for="custom-input">Current Tag No</label>
+        <input type="text" value="{{currentTag}}"  class="custom-input" disabled >
+      </div>
+  </div>
+  </div>
+  
+  <div class="divider"></div>
+ 
+  <div class="assigned-rfid-table">
+
+    
+      <mat-table mat-table [dataSource]="dataSource" matSort >
+
+          <!-- Display Scan button and find text-field -->
+          <!-- Cut Number -->
+          <ng-container matColumnDef="Cut Number">
+            <th class="roboto-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field-assign" appearance="outline">
+                <mat-label class="label-hint">Cut No</mat-label>
+                <input appClickable (mouseClick)="checkTableFilterIsOn()" type="text" matInput placeholder="Filter" (keyup)="filterCutNumber($event)">
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cCutNo }}</td>
+          </ng-container>
+
+           <!-- RFID Number -->
+          <ng-container matColumnDef="RFID Number">
+            <th class="roboto-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field-assign" appearance="outline">
+                <mat-label class="label-hint">RFID number</mat-label>
+                <input appClickable (mouseClick)="checkTableFilterIsOn()" type="text" matInput placeholder="Filter" (keyup)="filterRFID($event)">
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">{{ element.crfid }}</td>
+          </ng-container>
+
+
+          <!-- Bundle Number -->
+          <ng-container matColumnDef="Bundle Number">
+            <th class="roboto-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field-assign" appearance="outline">
+                <mat-label class="label-hint">Bundle Number</mat-label>
+                <input appClickable (mouseClick)="checkTableFilterIsOn()" type="text" matInput placeholder="Filter" (keyup)="filterBundleNumber($event)">
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nBgBnno }}</td>
+          </ng-container>
+
+
+          <!-- Copy (Y/N) -->
+          <ng-container matColumnDef="Copy (Y/N)">
+              <th class="roboto-bold" mat-header-cell *matHeaderCellDef>
+                <mat-form-field class="mat-field-assign" appearance="outline">
+                  <mat-label class="label-hint">Copy (Y/N)</mat-label>
+                  <input appClickable (mouseClick)="checkTableFilterIsOn()" type="text" matInput placeholder="Filter">
+                </mat-form-field>
+              </th>
+              <td class="table-cell" mat-cell *matCellDef="let element">{{ element.copy }}</td>
+            </ng-container>
+
+
+          <!-- Lay Number -->
+          <ng-container matColumnDef="Lay Number">
+            <th class="roboto-bold" mat-header-cell *matHeaderCellDef>
+                <mat-form-field class="mat-field-assign" appearance="outline">
+                  <mat-label class="label-hint">Lay No</mat-label>
+                  <input appClickable (mouseClick)="checkTableFilterIsOn()" type="text" matInput placeholder="Filter" (keyup)="filterLayNumber($event)" >
+                </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cLayNo }}</td>
+          </ng-container>
+
+          
+          <!-- Table rows are defined here -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          
+        </mat-table>
+
+
+  </div>
+</div>
+
+
+
+<div mat-dialog-actions class="dialog-actions">
+
+  <div class="checkbox-container">
+      <mat-checkbox [checked]="printEachChecked" (change)="onPrintEachToggle($event)" ></mat-checkbox>
+      <span class="progress-text">print each</span>
+      <button mat-button id="ok-btn" (click)="print()">Print Labels</button>
+  </div>
+
+  <button mat-button (click)="openCheckRFIDDialogBox()" id="ok-btn">Check RFID</button>
+
+
+</div>
+
+
+
+<div id="print-content" style="display: none;">
+<p id="paragraph-to-print">Your paragraph goes here</p>
+</div>

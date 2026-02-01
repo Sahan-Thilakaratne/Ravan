@@ -1,0 +1,104 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%">
+        <mat-card class="Mat">
+            <h2 id="table-heading">Master Line Detail</h2>
+
+            <div mat-dialog-actions class="button-field">
+                <mat-label class="label-add">Add New</mat-label>
+                <button class="add-button" mat-stroked-button (click)="addbutton()">
+                    <img class="add" src="assets/images/add.png" style="width: 25px;height: 25px;" matSuffix>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- grid -->
+            <mat-table mat-table [dataSource]="dataSource" matSort style="width: 100%;" class="table-wrapper">
+                <!-- factory code -->
+                <ng-container matColumnDef="cFtyCD">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Factory Code</mat-label>
+                            <input matInput (keyup)="fctyCDFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell">{{element.cFtyCD}}</td>
+                </ng-container>
+
+                <!--section name  -->
+                <ng-container matColumnDef="cSectionName">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Section Name</mat-label>
+                            <input matInput (keyup)="sectionNameFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell">{{element.cSectionName}}</td>
+                </ng-container>
+
+                <!-- Mechanic Name -->
+                <ng-container matColumnDef="nMechnicName">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Mechanic Name</mat-label>
+                            <input matInput (keyup)="mechanicFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell-group"
+                        [innerHTML]="formatNames(element.cMecName)"></td>
+                </ng-container>
+
+
+                <!-- Supervisor Name -->
+                <ng-container matColumnDef="nSupervisorID">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Supervisor Name</mat-label>
+                            <input matInput (keyup)="supervisorFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell-group"
+                        [innerHTML]="formatNames(element.cSupName)"></td>
+                </ng-container>
+
+                <!-- Electrician Name -->
+                <ng-container matColumnDef="cElecName">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Electrician Name</mat-label>
+                            <input matInput (keyup)="electiricianFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell-group"
+                        [innerHTML]="formatNames(element.cElecName)"></td>
+                </ng-container>
+
+                <!-- Group SMS -->
+                <ng-container matColumnDef="cGroupSMS">
+                    <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                        <mat-form-field class="mat-field" appearance="outline">
+                            <mat-label class="label-hint">Group SMS</mat-label>
+                            <input matInput (keyup)="groupSMSFilter($event)" placeholder="Filter">
+                            <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15"
+                                matSuffix>
+                        </mat-form-field>
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="table-cell-group"
+                        [innerHTML]="formatNames(element.cGrpnm)"></td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="columns"></tr>
+                <tr mat-row *matRowDef="let row; columns:columns" (click)="selectRowClick(row)"></tr>
+            </mat-table>
+        </mat-card>
+    </div>
+</div>

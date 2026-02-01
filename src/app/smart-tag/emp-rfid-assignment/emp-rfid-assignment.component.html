@@ -1,0 +1,101 @@
+<div
+  fxLayout="column"
+  fxLayoutAlign="center center"
+  class="emp-rfid-assignment-container"
+>
+  <mat-card class="emp-rfid-assignment-card">
+    <mat-card-header>
+      <mat-card-title>Employee RFID Assignment</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="empRfidForm" fxLayout="column" fxLayoutGap="10px" class="emp-assign-form">
+        <mat-form-field appearance="fill" fxFlex>
+          <mat-label>Factory</mat-label>
+          <input
+            matInput
+            type="text"
+            id="factory"
+            formControlName="factory"
+            readonly
+            value="Dummy Factory Name"
+          />
+        </mat-form-field>
+
+       
+        <mat-form-field appearance="fill" fxFlex class="dropdown">
+          <mat-label>EPF Number</mat-label>
+          <input
+            type="text"
+            id="efpNumber"
+            formControlName="efpNumber"
+            matInput
+            [matAutocomplete]="auto"
+          />
+          <button mat-icon-button *ngIf="empRfidForm.get('efpNumber')?.value" matSuffix (click)="clearEpfNumber()">
+            <mat-icon>clear</mat-icon>
+          </button>
+          <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected()" (closed)="onAutocompleteClosed()">
+            <mat-option
+              *ngFor="let efpNumber of filteredEfpNumbers | async"
+              [value]="efpNumber"
+            >
+              {{ efpNumber }}
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+        
+
+        <mat-form-field appearance="fill" fxFlex>
+          <mat-label>Name</mat-label>
+          <input
+            matInput
+            type="text"
+            id="name"
+            formControlName="name"
+            readonly
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" fxFlex>
+          <mat-label>Line</mat-label>
+          <input
+            matInput
+            type="text"
+            id="line"
+            formControlName="line"
+            readonly
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="fill" fxFlex>
+          <mat-label>RFID Tag</mat-label>
+          <!-- <input matInput type="text" id="rfidTag" formControlName="rfidTag" #rfidInput autofocus (ngModelChange)="measureTimeSpan()" (keydown.enter)="submitRfid()" (keydown)="onKeyDown($event)" [disabled]="!empRfidForm?.get('efpNumber')?.value"> -->
+
+          <input
+            matInput
+            type="text"
+            id="rfidTag"
+            formControlName="rfidTag"
+            #rfidInput
+            autofocus
+            (ngModelChange)="measureTimeSpan()"
+            (keydown)="onKeyDown($event)"
+            [disabled]="!empRfidForm.get('efpNumber')?.value"
+            autocomplete="off"
+          />
+        </mat-form-field>
+
+        <button
+          mat-raised-button
+          class="custom-button"
+          type="submit"
+          [disabled]="!empRfidForm.valid"
+          fxFlex
+          (click)="onSubmit()"
+        >
+          Update
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

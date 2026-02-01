@@ -1,0 +1,124 @@
+<mat-card class="line-details-card">
+  <mat-card-title class="card-title">Line Details</mat-card-title>
+  <mat-card-content style="margin: 0 auto; padding: 8px">
+    <form [formGroup]="lineDetailsForm" (ngSubmit)="onSubmit()" fxLayout="column" fxLayoutGap="24px" style="margin: 0 auto; padding: 16px">
+
+      <!-- General Details -->
+      <div class="section-header" style="margin: 0 auto; padding: 8px">General Details</div>      <div class="general-details" fxLayout="row wrap"  class="custom-placeholder" fxLayoutGap="16px">
+        <mat-form-field appearance="outline" fxFlex="1 1 10%" >
+          <mat-label>Date</mat-label>
+          <input matInput [matDatepicker]="picker" formControlName="lDate">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Line ID</mat-label>
+          <mat-select formControlName="nLineID">
+            <mat-option *ngFor="let id of lineIdOptions" [value]="id">{{ id }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" fxFlex="1 1 10%">
+          <mat-label>Total Employees</mat-label>
+          <input matInput formControlName="lTtlEmp" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" fxFlex="1 1 10%">
+          <mat-label>MC</mat-label>
+          <input matInput formControlName="lMC" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" fxFlex="1 1 10%" >
+          <mat-label>HLP</mat-label>
+          <input matInput formControlName="lHlp" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" fxFlex="1 1 10%">
+          <mat-label>QC</mat-label>
+          <input matInput formControlName="lQc" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" fxFlex="1 1 10%">
+          <mat-label>Hours Worked</mat-label>
+          <input matInput formControlName="lHrsWkd" type="number">
+        </mat-form-field>
+      </div>
+
+      <!-- Hourly Production Data -->
+      <div class="section-header">Hourly Production</div>
+      <div class="hourly-data" fxLayout="row wrap" fxLayoutGap="10px">
+        <mat-form-field appearance="outline"  class="custom-placeholder" fxFlex="1 1 14%" *ngFor="let hour of [1,2,3,4,5,6,7,8,9,10,11,12]">
+          <mat-label>Hour {{hour}}</mat-label>
+          <input matInput [formControlName]="'lHr' + hour" type="number">
+        </mat-form-field>
+      </div>
+
+      <!-- Additional Metrics -->
+      <div class="section-header">Additional Metrics</div>
+      <div class="additional-metrics" fxLayout="row wrap" fxLayoutGap="16px">
+        <mat-form-field appearance="outline"  class="custom-placeholder"fxFlex="1 1 10%">
+          <mat-label>Total Quantity</mat-label>
+          <input matInput formControlName="lTtlQty" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Hours Produced</mat-label>
+          <input matInput formControlName="lHrsProd" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Line Efficiency</mat-label>
+          <input matInput formControlName="lLneEff" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Line Performance</mat-label>
+          <input matInput formControlName="lLnePerf" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Off Time</mat-label>
+          <input matInput formControlName="lOffTime" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Off Standard</mat-label>
+          <input matInput formControlName="lOffStd" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Stalled Days</mat-label>
+          <input matInput formControlName="lStlDays" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="lStatus">
+            <mat-option *ngFor="let status of lineStatusOptions" [value]="status">{{ status }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>FTY</mat-label>
+          <input matInput formControlName="lFty" type="text">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Line Final Plan</mat-label>
+          <input matInput formControlName="lLneFPlan" type="number">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="custom-placeholder" fxFlex="1 1 10%">
+          <mat-label>Frozen Plan</mat-label>
+          <input matInput formControlName="lFrzePlan" type="number">
+        </mat-form-field>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="submit-button">
+        <button mat-raised-button class="line-detail-submit" type="submit">Submit</button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

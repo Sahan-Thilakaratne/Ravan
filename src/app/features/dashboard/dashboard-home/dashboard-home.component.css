@@ -1,0 +1,218 @@
+.simg {
+    position: relative;
+    display: inline-block; /* Ensure the container only occupies the space it needs */
+}
+
+.sewing-image {
+    position: absolute;
+    bottom: 50px; /* Adjust the distance from the bottom as needed */
+    left: 0;
+    width: 100%; /* Set the width of the sewing image to fill the container */
+    z-index: 0; /* Ensure the sewing image appears behind the star image */
+}
+
+.star-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 10%; /* Adjust the width of the star image as needed */
+    z-index: 1; /* Ensure the star image appears on top of the sewing image */
+   
+}
+
+
+
+
+@media screen and (min-width: 1024px) {
+  
+  .oracle-exceptions-pie-chart {
+    overflow: scroll;
+      width: 100%;
+      max-width: 100%;
+      min-height: 345px;
+      overflow: visible;
+      transform: none;
+    }
+
+    .star-exceptions-pie-chart {
+      width: 100%;
+      max-width: 100%;
+      min-height: 345px;
+      overflow: visible;
+      transform: none;
+    }
+
+    .col-lg-6{
+      width: 100%;
+      height: 500px;}
+
+
+  /* Filters */
+
+ 
+  .container {
+    
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+
+  }
+  
+  .column {
+    flex: 1;
+    max-width: calc(60% - 10px);
+    margin: 2px; 
+    min-height: 100%;
+  }
+  
+  /* Blow are not relevant */
+
+  
+  .content-card {
+    width: 100%;
+  }
+  
+  .pie-chart-canvas {
+    max-width: 100%;
+   height: 100%;
+    display: block;
+    margin: 0 auto;
+  }
+  
+  .oracle-exceptions{
+   max-width: 100% !important; 
+   max-height: 517px !important; 
+   overflow: scroll;
+  }
+  
+  .star-exceptions{
+    height: 517px;
+  }
+
+  }
+  
+  /* Mobile */
+
+  @media screen and (max-width: 767px) {
+    .oracle-exceptions-pie-chart,
+    .star-exceptions-pie-chart {
+      width: 100%;
+      max-width: 100%;
+      max-height: none;
+      overflow: visible;
+      transform: none;
+    }
+  
+    .container {
+      display: flex;
+      flex-direction: column; /* Change the flex direction to column for stacking */
+      align-items: center; /* Center align the content on mobile screens */
+    }
+  
+    .column {
+      max-width: 100%; /* Full width for columns on mobile screens */
+    }
+  
+    .content-card {
+      width: 100%;
+    }
+  
+    .pie-chart-canvas {
+      max-width: 100%;
+      max-height: 50vh;
+      display: block;
+      margin: 0 auto;
+}}
+
+
+
+
+  /* @media screen and (max-width: 767px) {
+  
+   * {
+     overflow: hidden !important;
+    }
+
+
+    .container {
+      display: flex;
+      justify-content: space-between;
+    
+    }
+    
+    .column {
+      flex: 1;
+      max-width: calc(60% - 10px);
+      margin: 2px; 
+    }
+    
+    
+   
+    
+    .content-card {
+      width: 100%;
+    }
+    
+    .pie-chart-canvas {
+      max-width: 100%;
+      max-height: 50vh;
+      display: block;
+      margin: 0 auto;
+    }
+    
+  
+    .oracle-exceptions{
+      width: 85%;
+     max-width: 100% !important; 
+     max-height: 170px !important; 
+     overflow: scroll;
+     transform: scale(0.9);
+    }
+
+    
+    .star-exceptions{
+      width: 80%;
+      height: 170px;
+      overflow: scroll;
+    }
+    
+    .oracle-exceptions-pie-chart{
+      height: 170px;
+      overflow: scroll;
+    }
+  
+    .star-exceptions-pie-chart{
+      height: 167px;
+      overflow: scroll;
+    }
+
+    
+  } */
+
+    
+  th {
+    background-color: #ededed;
+    border: 0.25px solid #d7d7db;
+    color: black;
+    text-align: center !important;
+    font-size: 15px;
+  }
+  
+  
+  td {
+    background-color: white;
+    border: 0.25px solid#d7d7db;
+    color: black;
+    text-align: center;
+    height: 1px !important;
+  }
+
+
+
+
+
+
+
+
+
+  

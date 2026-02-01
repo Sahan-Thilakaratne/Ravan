@@ -1,0 +1,277 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+    <!-- changes -->
+    <div fxFlex="95%" style="display: flex;"> 
+        <mat-card style="max-width: 700px;">
+            <mat-card-title>
+                Report Generator
+            </mat-card-title>
+            <mat-card-content>
+
+                <!-- <label id="smart-tag-radio-group-label"></label>
+                <mat-radio-group aria-labelledby="smart-tag-radio-group-label" class="smart-tag-radio-group "
+                    [(ngModel)]="reportType" (ngModelChange)="radioButtonChange()">
+                    <mat-radio-button class="smart-tag-radio-button" value=1>Operation wise summary
+                        report</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=2>Operation wise detail report (By
+                        size)</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=3>Operation wise detail report (By size and
+                        Shade)</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=8>Pending Bundles</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=4>Off-Stand Summary By
+                        hour</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=5>Off-Stand Details By
+                        hour</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=6>Off-Stand Summary By
+                        Line</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=7>Off-Stand Details By
+                        Line</mat-radio-button>
+                    <mat-radio-button class="smart-tag-radio-button" value=9>Clock Details</mat-radio-button>
+                </mat-radio-group> -->
+
+
+                <!-- new code -->
+                <!-- <div class="container" fxLayout="row" fxLayoutAlign="center none">
+                    <div fxFlex="95%">
+                        <mat-card style="max-width: 700px;">
+                            <mat-card-title>
+                                Report Generator
+                            </mat-card-title>
+                            <mat-card-content>
+                                <div class="tiles-container">
+                                    <div
+                                      class="report-tile"
+                                      *ngFor="let report of reports"
+                                      [ngStyle]="{'background-color': report.color}"
+                                      [class.selected]="report.id === selectedReportId"
+                                      (click)="selectReport(report)"
+                                    >
+                                      <span class="tile-text">{{ report.name }}</span>
+                                    </div>
+                                  </div>
+                                  
+                            </mat-card-content>
+                        </mat-card>
+                    </div>
+                </div> -->
+
+
+                <!-- end here -->
+
+                <!-- <hr>
+                <div class="row">
+                    <mat-form-field *ngIf="isEnabledFromDate">
+                        <mat-label>{{fromDateLable}}</mat-label>
+                        <input matInput [matDatepicker]="dp3" disabled [(ngModel)]="fromDate">
+                        <mat-datepicker-toggle matSuffix [for]="dp3"></mat-datepicker-toggle>
+                        <mat-datepicker #dp3 disabled="false"></mat-datepicker>
+                    </mat-form-field>
+
+                    <mat-form-field style="margin-left: 15px;" *ngIf="isEnabledToDate">
+                        <mat-label>To Date</mat-label>
+                        <input matInput [matDatepicker]="dp4" disabled [(ngModel)]="toDate">
+                        <mat-datepicker-toggle matSuffix [for]="dp4"></mat-datepicker-toggle>
+                        <mat-datepicker #dp4 disabled="false"></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="row" *ngIf="isEnabledOperationType">
+                    <mat-form-field>
+                        <mat-label>Operation</mat-label>
+                        <select matNativeControl [(ngModel)]="operationType" id="ddlOperation">
+                            <option value="">None</option>
+                            <option *ngFor="let masterjob of masterJobs$ | async" [value]="masterjob.cJobDescription">{{
+                                masterjob.cJobDescription }}</option>
+                        </select>
+                    </mat-form-field>
+
+                </div>
+                <div class="row" *ngIf="isStyleEnabaled">
+                    <mat-form-field class="width">
+                        <input matInput placeholder="Style Number" aria-label="StyleNumber" [matAutocomplete]="auto"
+                            [formControl]="countryCtrl" required />
+                        <mat-autocomplete #auto="matAutocomplete">
+                            <mat-option *ngFor="let styleNumber of filteredStyle$ | async"
+                                [value]="styleNumber.cStyleNumber">
+                                <span>{{ styleNumber.cStyleNumber }}</span>
+                            </mat-option>
+                        </mat-autocomplete>
+                    </mat-form-field>
+                </div>
+                <div class="row" *ngIf="isLineEnabled">
+                    <mat-form-field class="width">
+
+                            <mat-label>Line No.</mat-label>
+                            <mat-select [(ngModel)]="selectedLine" id="ddlLine">
+                              <mat-option  [value]= 0 >All</mat-option>
+                              <mat-option *ngFor="let line of getMasterLines" [value]="line.nLineID" >{{line.cSectionName}}</mat-option>
+                            </mat-select>
+
+                    </mat-form-field>
+                </div>
+                <div class="row" align="end">
+                    <button class="generate-button" (click)="printReport(reportType.toString())" mat-button
+                        id="btnGenerate">Generate</button>
+                    <button class="generate-button" (click)="printReportExcel(reportType.toString())" mat-button
+                        id="btnGenerate" 
+                        *ngIf="isExcelReport">Generate Excel</button>
+                </div> -->
+
+                <div class="tiles-container">
+                    <div
+                      class="report-tile"
+                      *ngFor="let report of reports"
+                      [ngStyle]="{'background-color': report.color}"
+                      [class.selected]="report.id === reportType"
+                      (click)="selectTile(report.id)"
+                    >
+                    
+                    <span class="tile-text">{{ report.name }} <span style="color: #fff;"><br/>{{report.name2}}</span>
+                    <img [src]="report.image" alt="{{ report.name }}" class="tile-image" />
+                    </span>
+                      
+                    </div>
+                  </div>
+                  
+                  <!-- <div class="row" *ngIf="isEnabledFromDate" style="width: 90%;">
+                    <mat-form-field>
+                      <mat-label>{{ fromDateLable }}</mat-label>
+                      <input matInput [matDatepicker]="dp3" disabled [(ngModel)]="fromDate" />
+                      <mat-datepicker-toggle matSuffix [for]="dp3"></mat-datepicker-toggle>
+                      <mat-datepicker #dp3></mat-datepicker>
+                    </mat-form-field>
+                  
+                    <mat-form-field style="margin-left: 20px;" *ngIf="isEnabledToDate">
+                      <mat-label>To Date</mat-label>
+                      <input matInput [matDatepicker]="dp4" disabled [(ngModel)]="toDate" />
+                      <mat-datepicker-toggle matSuffix [for]="dp4"></mat-datepicker-toggle>
+                      <mat-datepicker #dp4></mat-datepicker>
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="row" *ngIf="isEnabledOperationType">
+                    <mat-form-field>
+                      <mat-label>Operation</mat-label>
+                      <select matNativeControl [(ngModel)]="operationType" id="ddlOperation">
+                        <option value="">None</option>
+                        <option *ngFor="let masterjob of masterJobs$ | async" [value]="masterjob.cJobDescription">
+                          {{ masterjob.cJobDescription }}
+                        </option>
+                      </select>
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="row" *ngIf="isStyleEnabaled">
+                    <mat-form-field class="width">
+                      <input
+                        matInput
+                        placeholder="Style Number"
+                        aria-label="StyleNumber"
+                        [matAutocomplete]="auto"
+                        [formControl]="countryCtrl"
+                        required
+                      />
+                      <mat-autocomplete #auto="matAutocomplete">
+                        <mat-option *ngFor="let styleNumber of filteredStyle$ | async" [value]="styleNumber.cStyleNumber">
+                          <span>{{ styleNumber.cStyleNumber }}</span>
+                        </mat-option>
+                      </mat-autocomplete>
+                    </mat-form-field>
+                  </div>
+                  
+                  <div class="row" *ngIf="isLineEnabled">
+                    <mat-form-field class="width">
+                      <mat-label>Line No.</mat-label>
+                      <mat-select [(ngModel)]="selectedLine" id="ddlLine">
+                        <mat-option [value]="0">All</mat-option>
+                        <mat-option *ngFor="let line of getMasterLines" [value]="line.nLineID">{{ line.cSectionName }}</mat-option>
+                      </mat-select>
+                    </mat-form-field>
+                  </div> -->
+                  
+                  <!-- <div class="row" align="end">
+                    <button class="generate-button" (click)="printReport(reportType.toString())" mat-button id="btnGenerate">
+                      Generate
+                    </button>
+                    <button class="generate-button" (click)="printReportExcel(reportType.toString())" mat-button id="btnGenerate" *ngIf="isExcelReport">
+                      Generate Excel
+                    </button>
+                  </div> -->
+                  
+            </mat-card-content>
+        </mat-card>
+
+        <mat-card style="width: 80%;padding-top: 30px;" *ngIf="isMatcardEnabled">
+            <mat-card-content>
+                <mat-card-title>
+                    <mat-card-content>
+
+                        <div class="row" *ngIf="isEnabledFromDate" style="width: 90%;">
+                            <mat-form-field>
+                              <mat-label>{{ fromDateLable }}</mat-label>
+                              <input matInput [matDatepicker]="dp3" disabled [(ngModel)]="fromDate" />
+                              <mat-datepicker-toggle matSuffix [for]="dp3"></mat-datepicker-toggle>
+                              <mat-datepicker #dp3></mat-datepicker>
+                            </mat-form-field>
+                          
+                            <mat-form-field style="margin-left: 0px;" *ngIf="isEnabledToDate">
+                              <mat-label>To Date</mat-label>
+                              <input matInput [matDatepicker]="dp4" disabled [(ngModel)]="toDate" />
+                              <mat-datepicker-toggle matSuffix [for]="dp4"></mat-datepicker-toggle>
+                              <mat-datepicker #dp4></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                          
+                        <div class="row" *ngIf="isEnabledOperationType">
+                        <mat-form-field>
+                            <mat-label>Operation</mat-label>
+                            <select matNativeControl [(ngModel)]="operationType" id="ddlOperation">
+                            <option value="">None</option>
+                            <option *ngFor="let masterjob of masterJobs$ | async" [value]="masterjob.cJobDescription">
+                                {{ masterjob.cJobDescription }}
+                            </option>
+                            </select>
+                        </mat-form-field>
+                        </div>
+                        
+                        <div class="row" *ngIf="isStyleEnabaled">
+                        <mat-form-field class="width">
+                            <input
+                            matInput
+                            placeholder="Style Number"
+                            aria-label="StyleNumber"
+                            [matAutocomplete]="auto"
+                            [formControl]="countryCtrl"
+                            required
+                            />
+                            <mat-autocomplete #auto="matAutocomplete">
+                            <mat-option *ngFor="let styleNumber of filteredStyle$ | async" [value]="styleNumber.cStyleNumber">
+                                <span>{{ styleNumber.cStyleNumber }}</span>
+                            </mat-option>
+                            </mat-autocomplete>
+                        </mat-form-field>
+                        </div>
+                        
+                        <div class="row" *ngIf="isLineEnabled">
+                        <mat-form-field class="width">
+                            <mat-label>Line No.</mat-label>
+                            <mat-select [(ngModel)]="selectedLine" id="ddlLine">
+                            <mat-option [value]="0">All</mat-option>
+                            <mat-option *ngFor="let line of getMasterLines" [value]="line.nLineID">{{ line.cSectionName }}</mat-option>
+                            </mat-select>
+                        </mat-form-field>
+                        </div>
+
+                        <div class="row" align="end" *ngIf="isButtonsEnabled">
+                            <button class="generate-button" (click)="printReport(reportType.toString())" mat-button id="btnGenerate">
+                              Generate
+                            </button>
+                            <button class="generate-button" (click)="printReportExcel(reportType.toString())" mat-button id="btnGenerate" *ngIf="isExcelReport">
+                              Generate Excel
+                            </button>
+                          </div>
+                    </mat-card-content>
+                </mat-card-title>
+            </mat-card-content>
+        </mat-card>
+
+    </div>
+</div>

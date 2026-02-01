@@ -1,0 +1,285 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+  <div fxFlex="95%">
+    <mat-tab-group animationDuration="0ms">
+      <mat-tab label="Bundle Tracker">
+        <mat-card>
+
+          <mat-card-content>
+            <div class="row">
+              <mat-form-field class="width">
+                <input matInput placeholder="Style Number" aria-label="StyleNumber" [matAutocomplete]="auto"
+                  [formControl]="countryCtrl" required />
+                <mat-autocomplete #auto="matAutocomplete">
+                  <mat-option *ngFor="let styleNumber of filteredStyle$ | async" [value]="styleNumber.cStyleNumber">
+                    <span>{{ styleNumber.cStyleNumber }}</span>
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+
+
+              <!-- <button mat-flat-button class="generate-button" (click)="loadData()" id="btnLoad">Load</button> -->
+              <button mat-flat-button class="generate-button" (click)="loadBundleDetails()" id="btnLoadPending">Load</button>
+
+
+            </div>
+
+            <!-- <mat-form-field>
+              <mat-label>Style Number</mat-label>
+              <select matNativeControl (change)="selectStyle($event)" [(ngModel)]="selectedStyleNumber" id="ddlStyle">
+                <option value="">None</option>
+                  <option *ngFor="let styleNumber of styleMasterBasic$ | async" [value]="styleNumber.nStyleCode"
+                        >{{ styleNumber.cStyleNumber }}</option>
+              </select>               
+            </mat-form-field> -->
+
+            <mat-table mat-table [dataSource]="dataSource" matSort style="width: 100%;" class="table-wrapper"
+              id="tblbuddleTracking">
+
+              <!-- checkbox -->
+              <ng-container matColumnDef="Select">
+                <th class="alexandria-medium" mat-header-cell *matHeaderCellDef>
+                  <button class="select-all-btn" mat-stroked-button color="primary" (click)="selectAll($event)">Select
+                    All
+                  </button>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">
+                  <mat-checkbox [checked]="element.isChecked"
+                    (change)="updateCheckedStatus($event, element)"></mat-checkbox>
+                </td>
+
+              </ng-container>
+
+              <!-- Style Number -->
+              <ng-container matColumnDef="Style Number">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Style Number</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterStyleNumber($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cStyleNumber }}</td>
+              </ng-container>
+
+              <!-- Section Name -->
+              <ng-container matColumnDef="Section Name">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Section Name</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterSectionName($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cSectionName }}</td>
+              </ng-container>
+
+              <!-- Bundle Number -->
+              <ng-container matColumnDef="Bundle Number">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Bundle Number</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterBundleName($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nBgbundle_nbr }}</td>
+              </ng-container>
+
+              <!-- Job Description -->
+              <ng-container matColumnDef="Job Description">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Job Description</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterJobDiscription($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cJobDescription }}</td>
+              </ng-container>
+
+              <!-- Year -->
+              <ng-container matColumnDef="Year">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Year</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterYear($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cYear }}</td>
+              </ng-container>
+
+              <!-- Cut Number -->
+              <ng-container matColumnDef="Cut Number">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Cut Number</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterCutNumber($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cCutNo }}</td>
+              </ng-container>
+
+              <!-- Lay Number -->
+              <ng-container matColumnDef="Lay Number">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Lay Number</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterLayNumber($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cLayNo }}</td>
+              </ng-container>
+
+              <!-- Size-->
+              <ng-container matColumnDef="Size">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Size</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterSize($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBSize }}</td>
+              </ng-container>
+
+              <!-- Color -->
+              <ng-container matColumnDef="Color">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Color</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterColor($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBColor }}</td>
+              </ng-container>
+
+              <!-- Shade -->
+              <ng-container matColumnDef="Shade">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Shade</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterShade($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBShade }}</td>
+              </ng-container>
+
+              <!-- Hour -->
+              <ng-container matColumnDef="Hour">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Hour</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterHour($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nBTHour }}</td>
+              </ng-container>
+
+              <!-- Qty -->
+              <ng-container matColumnDef="Qty">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Qty</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterQty($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nTQty }}</td>
+              </ng-container>
+
+              <!-- Location -->
+              <ng-container matColumnDef="Location">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Location</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterLocation($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBTLocation }}</td>
+              </ng-container>
+
+              <!-- Scan Date -->
+              <ng-container matColumnDef="Scan Date">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">Scan Date</mat-label>
+                    <input type="text" matInput [matDatepicker]="picker" placeholder="Filter" (dateChange)="filterScanDate($event)">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker disabled="false"></mat-datepicker>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.dBTScanDate | date:'MM/dd/yyyy' }}
+                </td>
+              </ng-container>
+
+              <!-- First Scan Date -->
+              <ng-container matColumnDef="First Scan Date">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">First Scan Date</mat-label>
+                    <input type="text" matInput [matDatepicker]="picker" placeholder="Filter" (dateChange)="filterFirstScanDate($event)">
+                    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker disabled="false"></mat-datepicker>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.dFirstScanDate | date:'MM/dd/yyyy'
+                  }}</td>
+              </ng-container>
+
+              <!-- TerminalID -->
+              <ng-container matColumnDef="TerminalID">
+                <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+                  <mat-form-field class="mat-field" appearance="outline">
+                    <mat-label class="label-hint">TerminalID</mat-label>
+                    <input type="text" matInput placeholder="Filter" (keyup)="filterTerminalId($event)">
+                    <mat-icon matSuffix>filter_alt</mat-icon>
+                  </mat-form-field>
+                </th>
+                <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nTerminalID }}</td>
+              </ng-container>
+
+
+              <!-- Table rows are defined here -->
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </mat-table>
+
+
+            <div flex="20" flex-md="10" hide-lg class="two_one">
+              <div class="generate-button-box" *ngIf="changeDateClaim">
+                <mat-card-actions>
+                  <mat-form-field>
+                    <mat-label>New Scan Date</mat-label>
+                    <input matInput [matDatepicker]="dp3" [min]="minDate" [max]="maxDate" disabled
+                      [(ngModel)]="newScanDate" style="color:black;">
+                    <mat-datepicker-toggle matSuffix [for]="dp3"></mat-datepicker-toggle>
+                    <mat-datepicker #dp3 disabled="false"></mat-datepicker>
+                  </mat-form-field>
+
+                  <button class="generate-button" (click)="changeScanDate()" mat-button id="btnUpdate">Change Scan
+                    Date</button>
+                </mat-card-actions>
+              </div>
+            </div>
+          </mat-card-content>
+
+        </mat-card>
+      </mat-tab>
+
+
+      <mat-tab label="Pending Bundles">
+        <app-pending-bundle></app-pending-bundle>
+      </mat-tab>
+
+    </mat-tab-group>
+
+
+  </div>
+</div>

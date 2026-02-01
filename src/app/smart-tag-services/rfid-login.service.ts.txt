@@ -1,0 +1,34 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import axios from 'axios';
+import { environment } from 'src/environments/environment.prod';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LoginService {
+  private baseUrl = environment.apiUrl + '/api/v1/login';
+  private username = ""; 
+  private password = "123456"; 
+
+  constructor() { }
+
+  authenticate(): Observable<string> {
+    const credentials = {
+      username: this.username,
+      password: this.password
+    };
+
+    return new Observable<string>(observer => {
+      axios.post(this.baseUrl, credentials)
+        .then(res => {
+          const token = res.data.access_token;
+          observer.next(token);
+          observer.complete();
+        })
+        .catch(err => {
+          observer.error(err);
+        });
+    });
+  }
+}

@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap');
+
+  /* Typography */
+  h1, h2,h3 {
+    font-family: var(--font-family-base);
+  }
+
+.filter{
+    width: 70px;
+}
+
+/*mat card divider*/
+.divider {
+  border-bottom: 1px solid #ccc; /* Adjust color and size as needed */
+}
+
+
+/* mat card*/
+::ng-deep .mat-card {
+
+  background-color: white; /* Background color */
+
+}
+
+/* table properties */
+/* checkbox */
+::ng-deep  .mat-checkbox-frame {
+  border-color: var(--background-color); /* Border color */
+}
+
+#table-heading{
+  color: black;
+  
+}
+
+#table-sub-heading{
+  color: #888;
+  font-size: medium;
+}
+
+
+/* Change tick mark color */
+::ng-deep .mat-checkbox-checked .mat-checkbox-background .mat-checkbox-inner-container::after {
+  background-color: #007bff; /* Tick mark color */
+}
+
+
+::ng-deep .mat-cell {
+  color: #333; 
+  font-size:12px;
+  vertical-align: middle;
+  height: 10px; /* Adjust this value to set your desired height */
+  line-height: 10px;
+
+}
+
+
+::ng-deep .mat-row {
+  background-color: rgb(235, 253, 251);
+  
+}
+
+
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+  color: var(--background-color)!important;
+  margin-left: 10px;
+  font-size:12px;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-outline {
+  color: var(--background-color)!important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  color: var(--background-color); 
+}
+
+::ng-deep .mat-form-field-label {
+  color: var(--background-color); 
+  
+}
+
+::ng-deep .mat-form-field {
+  color: var(--background-color); 
+  font-size:10px;
+}
+
+::ng-deep .mat-form-field .mat-form-field-placeholder {
+  color: black;
+}
+
+::ng-deep .mat-row:hover {
+  background-color: rgb(116, 206, 194);
+  color:white;
+  cursor: pointer; /* Background color on hover */
+}
+
+input::placeholder {
+  color: grey; 
+}
+
+
+
+.table-cell{
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    
+}
+
+.select-all-btn{
+    
+    margin-left: 2px;
+    background-color: rgb(150, 148, 148);
+    color: aliceblue;
+    margin-right:2px;
+    align-content: center;
+    font-size: 11px;
+    height: 36px;
+    padding-top: 2px;
+    
+}
+
+td .mat-cell {
+  height: 20px; /* Adjust this value to set your desired height */
+  line-height: 20px;/* This centers the text vertically */
+}
+
+
+
+.label-hint{
+   
+   padding-right: 20px;
+   margin-left: 10px;
+   
+}
+
+.mat-field{
+    width:150px;
+    text-align: center;
+    margin-right: 2px;
+}
+
+
+
+.table-head-prop{
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+
+.generate-button-box{
+  height:80px;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+
+}
+
+.generate-button{
+    width:100px;
+    height: 35px;
+    margin-left: 2px;
+    background-color: var(--background-color);
+    color: white;
+    margin-right: 5px;
+    font-size: 12px;
+
+}
+
+  .Alexandria-bold {
+    font-family: "Alexandria", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    background-color: white;
+    font-style: normal;
+   
+
+  
+  }
+  

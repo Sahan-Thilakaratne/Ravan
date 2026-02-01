@@ -1,0 +1,213 @@
+.request-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+ 
+.search-fields-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.search-fields {
+  flex-wrap: nowrap;
+}
+  
+.request-item {
+    display: flex;
+    align-items: center;
+    background-color: lightgrey;
+    border-radius: 10px;
+    padding: 10px;
+    width: 90%;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+  
+  .item-number {
+    background-color: rgb(255, 255, 255);
+    color: var(--background-color);
+    display: flex;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-right: 20px;
+    margin-bottom: 10px;
+    width:200px;
+  }
+
+  .fixed-button {
+
+    padding: 10px 20px;
+    background-color: grey;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    position: relative;
+    top: 10px;
+    left: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: position 0.3s ease;
+    z-index: 10;
+
+  }
+
+  
+  .fixed-button:hover {
+    background-color: black;
+  }
+
+  .fixed-button .fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    margin-top: 10px;
+    margin-left: 10px;
+    z-index: 10;
+  }
+
+  .pagiantor{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+
+  .pagiantor button{
+    padding:10px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    margin-left: 2px;
+    background-color: var(--background-color)!important;
+
+  }
+
+
+
+  ::ng-deep .mat-form-field.mat-focused .mat-form-field-outline {
+    color: var(--background-color)!important;
+    }
+
+    ::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+      color: var(--background-color)!important;
+      margin-left: 10px;
+      }
+
+  .find-text-field {
+    color: grey !important;
+    text-align: center;
+    font-size: 12;
+    font-family: "Alexandria", sans-serif;
+    font-weight: 500;
+    font-size: 12px;
+    background-color: inherit;
+    font-style: normal;
+    min-width: 200px;
+    margin-right: 5px;
+
+}
+
+.no-items-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  font-size: 24px;
+  color: #555;
+}
+
+.item-desc-body{
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+}
+  
+  .item-description {
+    margin-left: 10px;
+
+  }
+
+  #table-heading{
+    color: black;
+  }
+
+  
+  
+  .item-actions button {
+    margin-left: 5px;
+    font-size: 15px !important;
+    background-color:var(--background-color);
+    color: white;
+    border-radius: 5px;
+    width: 50px;
+    border: none;
+    width: 100px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .item-actions .cancel-btn{
+    background-color: black !important;
+    color: white !important;
+  }
+
+  .divider {
+    border-bottom: 1px solid #ccc; /* Adjust color and size as needed */
+    width: 100%;
+  }
+
+
+  #confirm{
+    margin-top: 5px;
+    background-color: #059212;
+    color: white;
+    border-radius: 5px;
+    width: 50px;
+    border: none;
+    width: 100px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+
+  @media (max-width: 600px) {
+    .pagiantor{
+      display: flex;
+      flex-direction: column;
+    }
+
+    .fixed-button {
+      margin-bottom: 20px;
+    }
+
+  }
+
+  #login{
+    background-color:var(--background-color);
+    color:white;
+  }
+
+  .hide-keyboard {
+    overflow: hidden;
+    height: 0;
+  }

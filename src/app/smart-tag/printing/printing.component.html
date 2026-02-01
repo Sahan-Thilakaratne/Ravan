@@ -1,0 +1,144 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%">
+        <mat-card class="Mat">
+            <h2 id="table-heading">RFID Printing</h2>
+            <mat-card-content>
+                <div class="devider"></div>
+
+                <div class="main-container">
+                    <div class="container">
+
+                        <div class="sub-container">
+
+                            <div class="label">Year:</div>
+                            <div style="width: 100%;">
+                                <ngx-number-spinner 
+                                    [value]="currentYear"
+                                    (change)="change($event)" 
+                                    [min]="2020"
+                                    [max]="currentYear">
+                                </ngx-number-spinner>
+                            </div>
+
+                        </div>
+
+                        <div  class="sub-container">
+                            <div class="label">Cut No.</div>
+
+                                <div id="dropdown" style="width: 80%;">
+                                    <ngx-select-dropdown [instanceId]="'instance1'" (change)="selectionChangedCut($event)" [multiple]="true" [(ngModel)]="cutModel" [config]="Cutconfig" [options]="CutNoDropdownList" ></ngx-select-dropdown>
+                                </div>
+                        </div>
+
+                        <div  class="sub-container">
+                            <div class="label">Lay No.</div>
+
+                                <div id="dropdown" style="width: 80%;">
+                                    <ngx-select-dropdown [instanceId]="'instance1'" (change)="selectionChangedLay($event)" [multiple]="true" [(ngModel)]="layModel" [config]="Cutconfig" [options]="LayNoDropdownList" ></ngx-select-dropdown>
+                                </div>
+                        </div>
+
+                        <!--<div style="padding-top: 5vh; " class="sub-container">
+                            <mat-form-field>
+                                <mat-label>Cut Numbers</mat-label>
+                                <mat-select [formControl]="cutNums" multiple >
+                                    <mat-option *ngFor="let cut of cutList" [value]="cut">
+                                      {{cut}}
+                                    </mat-option>
+                                  </mat-select>
+                              </mat-form-field>
+                        </div>-->
+
+
+                        <!--<div style="padding-top: 5vh;" class="sub-container">
+                            <mat-form-field class="forminput" appearance="outline">
+                              <mat-label>Scan QTY.<span style="color: red;">*</span></mat-label>
+                              <input type="text" matInput placeholder="Enter ScanQTY" [(ngModel)]="cutNumber" (input)="onCutNumberEnter($event)">
+                              <button mat-icon-button matSuffix (click)="onCutNumberEnter($event)">
+                                <mat-icon>search</mat-icon>
+                              </button>
+                            </mat-form-field>
+                          </div>-->
+                          
+
+                          <div class="sub-container">
+                            <div class="label">Bundle No.</div>
+                        
+                            <div id="dropdown" style="width: 80%;">
+                                
+                                <ngx-select-dropdown [instanceId]="'instance1'" 
+                                                     (change)="selectionChangedBundle($event)" 
+                                                     [multiple]="true" 
+                                                     [(ngModel)]="bundleModel" 
+                                                     [config]="Cutconfig" 
+                                                     [options]="bundlesDropdownList">
+                                </ngx-select-dropdown>
+                            </div>
+                            <div>
+                                <button mat-stroked-button color="primary" class="select-all-btn" (click)="selectAllBundles()">{{ selectAllFlag ? 'De-select All' : 'Select All' }}</button>
+                            </div>
+                        </div>
+                        
+
+
+                        <!--<button mat-flat-button color="accent" style="background-color: #0697a1;" (click)="getLabels()">Submit</button>-->
+
+                        <!--<div class="sub-container">
+                            <div class="card flex justify-content-center">
+                                <p-multiSelect 
+                                    [options]="cities" 
+                                    [(ngModel)]="selectedCities" 
+                                    optionLabel="name" 
+                                    placeholder="Select Cities">
+                                </p-multiSelect>
+                            </div>
+                        </div>-->
+                        
+                        
+
+                        
+
+
+                    </div>
+
+                    <div class="container">
+                        <div class="sub-container">
+                            <div class="scrollable-box">
+                                <div *ngFor="let label of labels" class="label">
+                                    <div class="label-column left-column">
+                                        Tag: {{label.nBTagNo}}<br>
+                                        Cut: {{label.cCutNo}}<br>
+                                        Bun: {{label.nBgbundle_nbr}}<br>
+                                        Stl: {{label.cStyleNumber}}<br>
+                                        
+                                        Size: {{label.cBSize}}<br>
+                                        STK: {{label.cBSticker}}<br>
+                                        Col: {{label.cBColor}}<br>
+                                        BPO: {{label.cBuyer_Po}}<br>
+                                        Shade: {{label.cBgshade}}
+                                    </div>
+                                    <div class="label-column right-column">
+                                        Rfid: {{label.cBTRFID}}<br>
+                                        Lay: {{label.cLayNo}}<br>
+                                        Lot: {{label.CutLot}}<br>
+                                        Nmbr: {{label.nBQty}}<br>
+                                        Year: {{label.cYear}}<br>
+                                        
+                                        QTY: {{label.nBQty}}<br>
+                                        TRK: {{label.cTrackingNumber}}<br>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <button mat-flat-button color="accent" style="background-color: #0697a1;" (click)="print()">Print</button>
+
+                    
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

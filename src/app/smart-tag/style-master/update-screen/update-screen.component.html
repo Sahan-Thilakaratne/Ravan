@@ -1,0 +1,62 @@
+<div>
+  <mat-card>
+    <h2 class="dialog-header" mat-dialog-title>Update Screen</h2>
+    <div class="divider"></div>
+    <div mat-dialog-content class="dialog-content">
+      <div class="column-set">
+        <div class="left-column">
+          <div class="custom-form-field">
+            <label class="custom-label" for="cStyleNumber">Style Number</label>
+            <input type="text" value="{{cStyleNumber}}" class="custom-input" disabled >
+          </div>
+          <div class="custom-form-field">
+            <label class="custom-label" for="cTrackingNumber">Tracking Number</label>
+            <input type="text" id="cTrackingNumber" value="{{cTrackingNumber}}" class="custom-input" disabled>
+          </div>
+          <div class="custom-form-field">
+            <label class="custom-label" for="cOracleStyleName">Oracle Style Name</label>
+            <input type="text" id="cOracleStyleName" value="{{cOracleStyleName}}" class="custom-input" disabled>
+          </div>
+          <div class="custom-form-field">
+            <label class="custom-label" for="bWashYes">Wash Status</label>
+            <input type="text" id="bWashYes" value="{{bWashYes}}" class="custom-input" disabled>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <div class="custom-form-field">
+            <label class="custom-label" for="dSCreateDate">Create Date</label>
+            <input type="text" id="dSCreateDate" value=" {{dSCreateDate|date}}" class="custom-input" disabled>
+          </div>
+          <div class="custom-form-field">
+            <label class="custom-label" for="nNoOfTag">Number Of Tags</label>
+            <input type="number" min="1" id="nNoOfTag" class="custom-input" [(ngModel)]="nNoOfTag"
+              style="background-color: white;">
+          </div>
+          <div class="custom-form-field">
+            
+            
+            <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;" [(ngModel)]="cStatusPass"
+            name="stylestatus" placeholder={{cStatus}}>
+              
+              <mat-option id="cStatus" *ngFor="let style of styles" 
+              [value]="style.value">
+                {{style.viewValue}}
+              </mat-option>
+            </mat-select>
+            <label class="custom-label" for="cStatus">Style Status</label>
+            <input type="text" id="cStatus" value="{{cStatusPass}}" class="custom-input" style="background-color: white;" hidden> 
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div mat-dialog-actions class="dialog-actions">
+      
+      <button class="update-button"  [mat-dialog-close]="false" cdkFocusInitial
+        (click)="updatebtn()">Update</button>
+        <button class="cancel-button" [mat-dialog-close]="false">Cancel</button>
+    </div>
+
+  </mat-card>
+</div>

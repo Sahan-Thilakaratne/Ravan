@@ -1,0 +1,146 @@
+<div class="container" fxLayout="column" fxLayoutAlign="center stretch">
+  <div fxFlex="100%">
+    <mat-card class="mat-card">
+      <h2 id="table-heading" class="heading">User Dashboard</h2>
+
+      <div mat-dialog-actions class="button-field">
+        <button class="add-button" mat-raised-button color="primary" (click)="addUser()">
+          Add User
+        </button>
+      </div>
+
+      <mat-divider></mat-divider>
+
+      <!-- User table -->
+      <div class="table-container">
+        <mat-table
+          [dataSource]="dataSource"
+          matSort
+          class="mat-elevation-z8"
+        >
+          <!-- EPF No -->
+          <ng-container matColumnDef="epfNo">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>EPF</mat-label>
+                <input
+                  matInput
+                  (keyup)="epfFilter($event)"
+                  placeholder="Filter"
+                />
+                <mat-icon matSuffix>filter_alt</mat-icon>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell">
+              {{ element.nEPF }}
+            </td>
+          </ng-container>
+
+          <!-- First Name -->
+          <ng-container matColumnDef="cFirstName">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>First Name</mat-label>
+                <input
+                  matInput
+                  (keyup)="firstNameFilter($event)"
+                  placeholder="Filter"
+                />
+                <mat-icon matSuffix>filter_alt</mat-icon>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell">
+              {{ element.cFirstName }}
+            </td>
+          </ng-container>
+
+          <!-- Last Name -->
+          <ng-container matColumnDef="cLastName">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Last Name</mat-label>
+                <input
+                  matInput
+                  (keyup)="lastNameFilter($event)"
+                  placeholder="Filter"
+                />
+                <mat-icon matSuffix>filter_alt</mat-icon>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell">
+              {{ element.cLastName }}
+            </td>
+          </ng-container>
+
+          <!-- Role -->
+          <ng-container matColumnDef="role">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Role</mat-label>
+                <input
+                  matInput
+                  (keyup)="roleFilter($event)"
+                  placeholder="Filter"
+                />
+                <mat-icon matSuffix>filter_alt</mat-icon>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell">
+              {{ element.role }}
+            </td>
+          </ng-container>
+
+          <!-- Status -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              <mat-form-field appearance="outline" class="filter-field">
+                <mat-label>Active</mat-label>
+                <input
+                  matInput
+                  (keyup)="statusFilter($event)"
+                  placeholder="Filter"
+                />
+                <mat-icon matSuffix>filter_alt</mat-icon>
+              </mat-form-field>
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell">
+              {{ element.bActive }}
+            </td>
+          </ng-container>
+
+          <!-- Action -->
+          <ng-container matColumnDef="action">
+            <th mat-header-cell *matHeaderCellDef class="header-cell">
+              Action
+            </th>
+            <td mat-cell *matCellDef="let element" class="table-cell actions-cell">
+              <button
+                mat-mini-button
+               class="mini-button-user-dash"
+                (click)="editUser(element)"
+              >
+                Edit
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="columns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: columns"
+            (click)="selectUser(row)"
+          ></tr>
+        </mat-table>
+      </div>
+
+      <!-- Pagination -->
+      <mat-paginator
+        [length]="dataSource.data.length"
+        [pageSize]="10"
+        [pageSizeOptions]="[5, 10, 20]"
+        showFirstLastButtons
+      >
+      </mat-paginator>
+    </mat-card>
+  </div>
+</div>

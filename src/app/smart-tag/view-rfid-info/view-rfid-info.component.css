@@ -1,0 +1,128 @@
+h1 {
+    color : grey;
+}
+
+h1, h2,h3 {
+  font-family: var(--font-family-base);
+}
+
+  .clear-button{
+    width:100px;
+    height: 40px;
+    background-color: grey;
+    color: white;
+    transform: translate(30%,-15%);
+    transition: 0.2s;
+    font-size: 12px;
+
+}
+
+.clear-button:hover{
+    width:100px;
+    height: 40px;
+    background-color: rgb(94, 94, 94);
+    transform: translate(30%,-15%);
+    color: white;
+    scale: 1.05;
+    transition: 0.2s;
+
+}
+
+
+  .divider {
+    border-bottom: 1px solid #ccc;
+    height: 3px;
+    width: 100%; 
+    margin-top: 20px;
+    margin-bottom: 20px;/* Adjust color and size as needed */
+  }
+  
+
+  .upper-row{
+
+    padding: 10px;
+    display: flex;
+    align-items: center;
+
+}
+
+  /* Container for the custom form field */
+.custom-form-field {
+  position: relative;
+  margin: 16px 0;
+  margin-bottom: 30px;
+}
+
+/* Styling for the label */
+.custom-label {
+  position: absolute;
+  top: -20%;
+  left: 30%;
+  background: white;
+  padding: 0 4px;
+  color: rgb(31, 167, 148) !important;
+  transition: top 0.2s, font-size 0.2s, color 0.2s;
+  font-size: 12px;
+  pointer-events: none; /* Ensure label doesn't interfere with input focus */
+}
+
+/* Styling for the input */
+.custom-input {
+  width: 80%;
+  padding: 16px;
+  border: 1px solid rgb(31, 167, 148) !important; 
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  color:gray ;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Input focus styling */
+.custom-input:focus {
+  border: 2px solid;
+  border-color: var(--focused-color) !important; /* Angular Material primary color */
+}
+
+
+/* Styling for the input when disabled */
+.custom-input:disabled {
+  background-color: white;
+  color: grey;
+  border-color: var(--background-color) !important;
+}
+
+
+
+.column-set {
+    display: flex;
+    justify-content: space-evenly; /* Add space around columns */
+  /* Adjust the width of the column set */
+  }
+
+
+  .right-column {
+    flex: 1; /* Equal width for left and right columns */
+    margin: 0 10px;
+    display: flex;
+    align-items: space-around;
+    flex-direction: column;
+    margin-left: 100px; /* Add space around each column */
+  }
+  .left-column{
+    flex: 1; /* Equal width for left and right columns */
+    margin: 0 10px;
+  }
+
+
+  @media screen and (min-width: 576px) and (max-width: 767px) {
+    .custom-text-field-rfid{
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+      }
+
+  }

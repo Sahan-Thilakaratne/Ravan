@@ -1,0 +1,115 @@
+
+<div class="Heading">&nbsp;&nbsp;<b>Terminal Registration</b></div>
+<div class="centered-content">
+  <br>
+  <mat-form-field class="example-full-width">
+    <mat-label>Terminal ID</mat-label>
+    <input matInput placeholder="Terminal ID" [(ngModel)]="NID" [(ngModel)]="FID" [(ngModel)]="NCID" (ngModelChange)="terminalchanges()" />
+
+
+    
+  </mat-form-field>
+
+  <div class="number-pad-container">
+    
+    <img 
+      src="\assets\images\NumKeyPad.png" 
+      alt="Toggle Number Pad" 
+      class="toggle-image"
+      width="70px" 
+      (click)="toggleNumberPad()" 
+    /><br>
+    
+    <!-- Number Pad Container -->
+    <div class="number-pad" *ngIf="isNumberPadVisible">
+      <button *ngFor="let number of numbers" (click)="appendNumber(number)">
+        {{ number }}
+      </button>
+      <button (click)="clearInput()">C</button>
+    </div>
+  </div>
+  <br>
+
+
+  <div id="container">
+    <button id="btn" class="inline-button" (click)="loadValueToTextbox()">+</button>
+    <button id="btn2" class="inline-button" (click)="buttonClick()">Get Current Terminal ID</button>
+  </div>
+  <br>
+  
+  <mat-form-field appearance="fill">
+    <mat-label>Select Factory</mat-label>
+    <mat-select [(ngModel)]="selectedFactory" (ngModelChange)="onFactoryChange()" required>
+      <mat-option [value]="'SFL'">SFL</mat-option>
+      <mat-option [value]="selectedFactory">{{SF}}</mat-option>
+    </mat-select>
+    </mat-form-field>
+    
+       
+        <br>
+
+  <mat-form-field appearance="fill" required>
+    <mat-label>Select Profile</mat-label>
+    <mat-select  [(ngModel)]="selectedtprofile" required>
+     
+      <mat-option *ngFor="let profile of profiles" [value]="profile.nProfileID">
+        {{profile.cProfileName}}
+      </mat-option>
+      <mat-option [value]="selectedtprofile">{{SP}}</mat-option>
+
+    </mat-select>
+   
+        <br>
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Select Section</mat-label>
+    <mat-select [(ngModel)]="selectedSection" (selectionChange)="onSelectionChange($event)" name="section" required>
+      <mat-option *ngFor="let section of sections" [value]="section.nLineID">
+        {{ section.cSectionName }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  
+  <br>
+  
+  <mat-form-field appearance="fill">
+    <mat-label>Select Operation</mat-label>
+    <mat-select [(ngModel)]="selectedjob" required>
+      <mat-option *ngFor="let job of jobs" [value]="job.nJobID">
+        {{ job.cJobDescription }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  
+
+    
+    <div class="container">
+      <div class="example-margin">
+        <span>Section Enable (Y/N)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+        <label class="custom-checkbox">
+          <mat-checkbox [(ngModel)]="sectionCheckboxSelected" [(ngModel)]="LC" (change)="onCheckboxChange($event)"></mat-checkbox>
+        </label>
+      </div><br>
+      <div class="example-margin">
+        <span>Operation Enable (Y/N)&nbsp;&nbsp;&nbsp;</span>
+        <label class="custom-checkbox">
+          <mat-checkbox [(ngModel)]="operationCheckboxSelected" [(ngModel)]="OC" (change)="onCheckboxChange($event)"></mat-checkbox>
+        </label>
+      </div>
+      <br>
+    </div>
+     
+    
+  
+    <div style="text-align: center;">
+
+        
+        <button mat-flat-button style="width: 120px; background-color: #0C9CB6; color: white;" (click)="postTerminalID()">Post</button>
+      </div>
+      
+    </div>
+
+
+<br>
+

@@ -1,0 +1,159 @@
+/* General Styles */
+body {
+  font-family: Arial, sans-serif;
+  margin: 100px;
+  padding: 0;
+  box-sizing: border-box;
+    line-height: 0.1; 
+    font-size: 2px !important;
+    margin-bottom: 2px;
+}
+
+/* Heading Styles */
+.Heading {
+  text-align: center;
+  font-size: 24px;
+  margin-top: 20px;
+  color: #333;
+}
+
+/* Centered Content Container */
+.centered-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Mat Form Field Styles */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+mat-label {
+  /* font-size: 16px; */
+  color: #555;
+}
+
+/* Number Pad Styles */
+/* Number Pad Container Styles */
+.number-pad-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Number Pad Styles */
+.number-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 50px);
+  grid-gap: 10px;
+  justify-content: center;
+}
+
+/* Button Styles */
+.number-pad button {
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #333;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.number-pad button:hover {
+  background-color: #f0f0f0;
+}
+
+.number-pad button:active {
+  background-color: #e0e0e0;
+  box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.number-pad button.clear {
+  background-color: #ff6f6f;
+  color: #fff;
+}
+
+.number-pad button.clear:hover {
+  background-color: #ff4c4c;
+}
+
+.number-pad button.clear:active {
+  background-color: #ff3b3b;
+}
+
+/* Inline Button Styles */
+#container {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.inline-button {
+  background-color: #0C9CB6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.inline-button:hover {
+  background-color: #0A7C8A;
+}
+
+/* Checkbox Styles */
+.custom-checkbox {
+  /* display: flex; */
+  align-items: center;
+}
+
+.example-margin {
+  margin-bottom: 20px;
+}
+
+/* Button Styles */
+button[mat-flat-button] {
+  background-color: #0C9CB6;
+  color: white;
+  font-size: 16px;
+  border-radius: 4px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s;
+}
+
+button[mat-flat-button]:hover {
+  background-color: #0A7C8A;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .number-pad button {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .inline-button {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  button[mat-flat-button] {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+}

@@ -1,0 +1,437 @@
+/* mat card*/
+::ng-deep .mat-card {
+  background-color: white; /* Background color */
+}
+
+.rfid-label {
+  background-color: #0697a1;
+  padding: 4px;
+  border-radius: 4px;
+  color: white !important;
+  width:fit-content;
+}
+
+.off-stand-lg-btn{
+  border-radius: 20px; 
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color:  #0697a1;
+  color: white; 
+}
+
+.off-stand-lg-btn:hover{
+  background-color:  white;
+  border: solid 2px #0697a1;
+  color: #0697a1;
+}
+
+.off-stand-lg-btn:active{
+  background-color:  white;
+  border: solid 2px #0697a1;
+  color: #0697a1;
+}
+
+.clocking-screen-container {
+  
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 95%;
+
+  padding: 16px;
+    border-radius: 4px;
+    box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 
+                0px 1px 1px 0px rgba(0, 0, 0, 0.14), 
+                0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+}
+
+.clocking-screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin: 0 20px; */
+  border-radius: 25px;
+  padding: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.clocking-screen-header h1 {
+ 
+  font-size: 20px;
+}
+
+.table-heading{
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.no-of-employee-time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-right: 24px;
+  border-radius: 25px;
+  border: #0697a1 2px solid;
+  margin: 0 24px;
+  padding: 8px;
+  align-items: center;
+  border-style: solid;
+}
+
+.no-of-employee-time p {
+}
+
+.transaction-info {
+  /* margin-left: 48px; */
+  font-weight: bold;
+  width: 100%;
+}
+
+.transaction-info h2 {
+  font-size: 14px;
+  color: gray;
+}
+
+.transaction-info span {
+  font-weight: normal;
+  /* Add more styles as needed */
+}
+
+.rfid-container {
+  display: flex;
+  width: 100%;
+}
+.rfid-container label {
+  background-color: #0697a1;
+  padding: 8px;
+  margin-right: 12px;
+  border-radius: 12px;
+  color: white;
+}
+
+.rfid-container input {
+  width: 120px;
+
+  border-radius: 4px;
+  background-color: #ffffff;
+  border: 1px solid black;
+}
+
+.rfid-container input:focus {
+  font-size: 13px;
+  border: 2px solid #088791;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.info-pair {
+  display: flex;
+  align-items: center;
+}
+
+.label {
+  font-size: small;
+  color: black;
+  min-width: 100px; /* adjust as needed */
+  text-align: left;
+  padding-right: 5px;
+}
+
+.value {
+  font-size: small;
+  color: black;
+  font-weight: bold;
+  min-width: 100px; /* adjust as needed */
+  text-align: left;
+  padding-left: 5px;
+}
+
+.time-spacing {
+  margin-left: 64px; /* Adjust spacing as needed */
+}
+
+.emp-table {
+ 
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+
+}
+
+.mat-card-content{
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+#rfid-number {
+  background: transparent;
+  border: none;
+  caret-color: transparent;
+  width: 100px;
+  font-size: 14px;
+  cursor: default;
+  color: white;
+}
+
+#rfid-number:focus {
+  background: transparent;
+  border: none;
+  caret-color: transparent;
+  width: 100px;
+  font-size: 14px;
+}
+
+table {
+  width: 100%;
+}
+
+.table-cell {
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.clock-icon {
+  transform: scale(1);
+  margin: 0 24px;
+}
+
+.mat-header-cell {
+  background-color: #f0f0f0; /* Change to your desired background color */
+  color: #088791; /* Change to your desired text color */
+  border: 1px solid #088791; /* Change to your desired border color and thickness */
+  padding: 12px;
+  border-radius: 4px;
+  text-align: center;
+
+}
+
+/* Style for table header row */
+
+/* Responsive styles */
+@media screen and (max-width: 768px) {
+  .clocking-screen-header h1 {
+    font-size: 20px;
+  }
+
+  .transaction-info {
+    margin-left: 24px;
+  }
+
+  .rfid-container label {
+    padding: 4px;
+    margin-right: 6px;
+  }
+
+  .rfid-container input {
+    width: 100%;
+  }
+
+  .emp-table {
+    margin: 6px 6px;
+  }
+
+  .clock-icon {
+    transform: scale(1.5);
+    margin: 0 12px;
+  }
+
+  .mat-header-cell {
+    padding: 6px;
+  }
+}
+
+/* font types */
+
+.roboto-thin {
+  font-weight: 100;
+  font-style: normal;
+}
+
+.roboto-light {
+  font-weight: 300;
+  font-style: normal;
+}
+
+.roboto-regular {
+  font-weight: 400;
+  font-style: normal;
+}
+
+.roboto-medium {
+  font-weight: 500;
+  background-color: white;
+  font-style: normal;
+}
+
+.roboto-bold {
+  font-weight: 700;
+  font-size: 12px;
+  background-color: white;
+  font-style: normal;
+  padding-top: 15px;
+}
+
+.roboto-black {
+  font-weight: 900;
+  font-style: normal;
+}
+
+.roboto-thin-italic {
+  font-weight: 100;
+  font-style: italic;
+}
+
+.roboto-light-italic {
+  font-weight: 300;
+  font-style: italic;
+}
+
+.roboto-regular-italic {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.roboto-medium-italic {
+  font-weight: 500;
+  font-style: italic;
+}
+
+.roboto-bold-italic {
+  font-weight: 700;
+  font-style: italic;
+}
+
+.roboto-black-italic {
+  font-weight: 900;
+  font-style: italic;
+}
+
+/* scroll bar */
+::-webkit-scrollbar {
+  width: 10px; /* Width of the scrollbar */
+}
+
+/* Styles for the scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* Color of the thumb */
+  border-radius: 6px; /* Radius of the thumb */
+}
+
+/* Styles for the scrollbar track when being hovered */
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(21, 138, 122); /* Color of the thumb on hover */
+}
+
+/* Styles for the scrollbar track */
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1; /* Color of the track */
+}
+
+/* mat card*/
+::ng-deep .mat-card {
+  background-color: white; /* Background color */
+}
+
+/* table properties */
+/* checkbox */
+::ng-deep .mat-checkbox-frame {
+  border-color: rgb(31, 167, 148); /* Border color */
+}
+
+/* Change tick mark color */
+::ng-deep
+  .mat-checkbox-checked
+  .mat-checkbox-background
+  .mat-checkbox-inner-container::after {
+  background-color: #007bff; /* Tick mark color */
+}
+
+::ng-deep .mat-header-row {
+  position: sticky;
+  top: 0;
+  /* Set background color of sticky header */
+  z-index: 10; /* Ensure the header stays on top of other elements */
+}
+
+::ng-deep .mat-row {
+  background-color: rgb(235, 253, 251);
+  color: rgb(31, 167, 148);
+  height: 10px;
+  /* Background color */
+}
+
+::ng-deep .mat-cell {
+  color: #333; /* Font color */
+  height: 10px;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+  color: rgb(21, 138, 122) !important;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-outline {
+  color: rgb(21, 138, 122) !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+  color: rgb(31, 167, 148); /* Replace with your desired color */
+}
+
+::ng-deep .mat-form-field-label {
+  color: rgb(31, 167, 148);
+  /* Replace with your desired color */
+}
+
+::ng-deep .mat-form-field {
+  color: rgb(31, 167, 148);
+  /* Replace with your desired color */
+}
+
+::ng-deep .mat-form-field .mat-form-field-placeholder {
+  color: black; /* Placeholder color */
+}
+
+::ng-deep .mat-header-row {
+  height: 60px;
+  border: none; /* Adjust as needed */
+}
+
+tr.mat-footer-row {
+  border: 1px solid #e7e7e7;
+  font-weight: bold;
+  height: 20px !important;
+}
+
+/* CSS for displaying separators only on larger screens */
+@media (min-width: 601px) {
+  .separator {
+    display: inline;
+  }
+}
+
+/* Hide separators on smaller screens to support the stacked layout */
+@media (max-width: 600px) {
+  .separator {
+    display: none;
+  }
+  .subtitle {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+
+.border-color {
+  border: 2px solid #099992 !important; 
+  border-radius: 4px;
+}

@@ -1,0 +1,96 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+  <div fxFlex="100%">
+    <mat-card class="Mat">
+      <h2 id="table-heading">Role Management</h2>
+
+      <!-- <div mat-dialog-actions class="button-field"> -->
+        <!-- <mat-label class="label-add">Add Role</mat-label> -->
+        <!-- <button class="add-button" mat-stroked-button (click)="addRole()"> -->
+          <!-- Add Role -->
+        <!-- </button> -->
+      <!-- </div> -->
+
+      <!-- Role table -->
+      <mat-table
+        [dataSource]="dataSource"
+        matSort
+        style="width: 100%"
+        class="table-wrapper"
+      >
+        <!-- Role  ID-->
+        <ng-container matColumnDef="roleID">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="Alexandria-bold"
+            style="width: 30%"
+          >
+            Role ID
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="table-cell"
+            style="width: 30%"
+          >
+            {{ element.RoleID }}
+          </td>
+        </ng-container>
+        <!-- Role -->
+        <ng-container matColumnDef="roleName">
+          <th
+            mat-header-cell
+            *matHeaderCellDef
+            class="Alexandria-bold"
+            style="width: 30%"
+          >
+            Role
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="table-cell"
+            style="width: 30%"
+          >
+            {{ element.RoleName }}
+          </td>
+        </ng-container>
+
+        <!-- Action -->
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+            Action
+          </th>
+          <td
+            mat-cell
+            *matCellDef="let element"
+            class="table-cell edit-delete-button"
+          >
+            <button mat-button class="role-dashboard-edit" (click)="editRole(element)">
+              Edit
+            </button>
+            <!-- <button mat-button color="warn" (click)="deleteRole(element)">
+              Delete
+            </button> -->
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr
+          mat-row
+          *matRowDef="let row; columns: columns"
+          (click)="selectRole(row)"
+        ></tr>
+      </mat-table>
+
+      <!-- Pagination -->
+      <!-- <mat-paginator
+          [length]="dataSource.data.length"
+          [pageSize]="10"
+          [pageSizeOptions]="[5, 10, 20]"
+          showFirstLastButtons
+        >
+        </mat-paginator> -->
+    </mat-card>
+  </div>
+</div>

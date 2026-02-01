@@ -1,0 +1,280 @@
+/* Root level variables for global theme aspects */
+:root {
+    --color-primary: #3f51b5; /* Main brand color */
+    --color-accent: #e91e63;  /* Secondary color */ 
+    --color-warn: #f44336;    /* Warning color */
+    --color-background: #f5f5f5;
+    --color-text: #212121;
+    --font-family-base: 'Alexandria', sans-serif;
+    --font-size-base: 16px;
+    --border-radius: 4px;
+    --background-color:rgb(31, 167, 148);
+    --focused-color:rgb(21, 138, 122);
+    --secondary-back-color:#373A40;
+    --warning:#FFDE95;
+    --error:#C73659;
+    --success:#059212;
+  }
+  
+  /* Global styles */
+  body {
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-base);
+    color: var(--color-primary);
+  }
+  
+  p {
+    font-family: var(--font-family-base);
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+  
+  /* Buttons */
+  .button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-family-base);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .button:hover {
+    background-color: var(--color-accent);
+  }
+  
+  .button--secondary {
+    background-color: var(--color-accent);
+  }
+  
+  .button--warn {
+    background-color: var(--color-warn);
+  }
+  
+  /* Headers */
+  .header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.5em;
+  }
+  
+  /* Forms */
+  .input-field {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-base);
+  }
+  
+  .input-field:focus {
+    border-color: var(--color-accent);
+    outline: none;
+  }
+  
+  /* Tables */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .table th, .table td {
+    border: 1px solid var(--color-primary);
+    padding: 10px;
+    text-align: left;
+  }
+  
+  .table th {
+    background-color: var(--color-primary);
+    color: white;
+  }
+  
+  .table tr:nth-child(even) {
+    background-color: var(--color-background);
+  }
+  
+  /* Utility classes */
+  .text-primary {
+    color: var(--color-primary);
+  }
+  
+  .text-accent {
+    color: var(--color-accent);
+  }
+  
+  .text-warn {
+    color: var(--color-warn);
+  }
+  
+  /* Custom component styles */
+  .custom-button {
+    background-color: var(--color-primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: var(--font-family-base);
+    border-radius: var(--border-radius);
+  }
+  
+  .custom-button:hover {
+    background-color: var(--color-accent);
+  }
+  
+  /* Card component */
+  .card {
+    background-color: white;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .card-header {
+    font-size: 1.25em;
+    margin-bottom: 10px;
+    color: var(--color-primary);
+  }
+  
+  .card-content {
+    font-family: var(--font-family-base);
+    color: var(--color-text);
+  }
+  
+  /* Grid layout */
+  .grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  
+  .grid-item {
+    background-color: white;
+    padding: 20px;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+
+  
+/* scroll bar */
+::-webkit-scrollbar {
+  width: 10px; /* Width of the scrollbar */
+}
+
+/* Styles for the scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* Color of the thumb */
+ /* Radius of the thumb */
+}
+
+/* Styles for the scrollbar track when being hovered */
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(21, 138, 122); /* Color of the thumb on hover */
+}
+
+/* Styles for the scrollbar track */
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1; /* Color of the track */
+}
+
+
+.filter{
+  width: 70px;
+}
+
+/*mat card divider*/
+.divider {
+border-bottom: 1px solid #ccc; /* Adjust color and size as needed */
+}
+
+
+
+/* mat card*/
+::ng-deep .mat-card {
+
+background-color: white; /* Background color */
+
+}
+
+/* table properties */
+/* checkbox */
+::ng-deep  .mat-checkbox-frame {
+border-color: rgb(31, 167, 148); /* Border color */
+}
+
+#table-heading{
+color: black;
+}
+
+#table-sub-heading{
+color: #888;
+font-size: medium;
+}
+
+
+/* Change tick mark color */
+::ng-deep .mat-checkbox-checked .mat-checkbox-background .mat-checkbox-inner-container::after {
+
+  background-color: #007bff; /* Tick mark color */
+
+}
+
+
+::ng-deep .mat-row {
+background-color: rgb(235, 253, 251);
+
+
+
+}
+
+::ng-deep .mat-cell {
+color: #333; 
+
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+color: rgb(21, 138, 122)!important;
+margin-left: 10px;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-outline {
+color: rgb(21, 138, 122)!important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+color: rgb(31, 167, 148); 
+}
+
+::ng-deep .mat-form-field-label {
+color: rgb(31, 167, 148); 
+
+}
+
+::ng-deep .mat-form-field {
+color: rgb(31, 167, 148); 
+
+}
+
+::ng-deep .mat-form-field .mat-form-field-placeholder {
+color: black;
+}
+
+input::placeholder {
+color: grey; 
+}

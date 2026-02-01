@@ -1,0 +1,32 @@
+<div class="dialog-header">
+  <h1 mat-dialog-title class="dialog-title">{{ editMode ? 'Edit Role' : 'Add Role' }}</h1>
+</div><div mat-dialog-content>
+  <form *ngIf="roleForm" [formGroup]="roleForm">
+    <ng-container *ngIf="editMode; else editModeFalse">
+      <h2>{{ roleName }}</h2>
+    </ng-container>
+    <ng-template #editModeFalse>
+      <mat-form-field>
+        <mat-label>Role Name</mat-label>
+        <input matInput formControlName="roleName" [disabled]="false" [value]="roleName" placeholder="Enter role name">
+      </mat-form-field>
+    </ng-template>
+
+    <!-- <mat-slide-toggle formControlName="active">Active</mat-slide-toggle> -->
+
+    <div formGroupName="permissions">
+      <div *ngIf="menuNames && menuNames.length > 0">
+        <div class="add-role-button-container">
+          <button mat-button type="button" (click)="selectAll()">Select All</button>
+          <button mat-button type="button" (click)="deselectAll()">Deselect All</button>
+        </div>
+        <div *ngFor="let menu of menuNames">
+          <mat-checkbox [formControlName]="menu">{{ menu }}</mat-checkbox>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+<div mat-dialog-actions class="add-role-actions">
+  <button mat-button color="warn" (click)="onClose()">Close</button>
+  <button class="add-role-dialog-sumbit" (click)="onSubmit()" [disabled]="!roleForm.valid">Submit</button></div>

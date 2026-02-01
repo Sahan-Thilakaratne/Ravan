@@ -1,0 +1,93 @@
+<div>
+    <mat-card>
+        <h2 class="dialog-header" mat-dialog-title>Insert Screen</h2>
+        <div class="divider"></div>
+        <div class="dialog-content" mat-dialog-content>
+            <div class="column-set">
+                <!-- Left side  -->
+
+                <div class="left-column">
+                    <!-- Line No -->
+                    <div class="custom-form-field">
+                        <label class="custom-label" for="cERP_Line">Line Number</label>
+                        <input type="number" class="custom-input" id="cERP_Line" [(ngModel)]="cERP_Line" required>
+                    </div>
+
+                    <!-- supervisor Name -->
+                    <!-- <div class="custom-form-field">
+                        <label class="custom-label" for="nMechnicID">Supervisor Name</label>
+                        <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;"
+                            name="nMechnicID" value="{{selectedSupervisor.cName}}" placeholder="{{cSupervisorName}}" [(ngModel)]="selectedSupervisor.nUserID">
+                            <mat-option *ngFor="let id of supervisorList | async" [value]="id.nUserID">
+                                {{id.cName}}
+                            </mat-option>
+                        </mat-select>
+                    </div> -->
+
+                    <!-- Electrician Name -->
+                    <!-- <div class="custom-form-field">
+                        <label class="custom-label" for="nMechnicID">Electrician Name</label>
+                        <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;"
+                            name="nMechnicID" value="{{selectedElectrician.cName}}" placeholder={{cElectricianName}} [(ngModel)]="selectedElectrician.nUserID">
+                            
+                            <mat-option *ngFor="let id of electricalList | async" [value]="id.nUserID">
+                                {{id.cName}}
+                            </mat-option>
+                        </mat-select>
+                    </div> -->
+
+                    <div class="custom-form-field">
+                        <label class="custom-label" for="cSectionName">Section Name</label>
+                        <input type="text" class="custom-input" id="cSectionName" [(ngModel)]="cSection" required>
+                    </div>
+
+                     <!-- Group SMS -->
+                     <div class="custom-form-field">
+                        <label class="custom-label" for="nMechnicID">Group SMS</label>
+                        <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;" 
+                        [formControl]="group" multiple>
+                            <mat-option *ngFor="let group of groupSMSList" [value]="group">{{group.cName}}</mat-option>
+                        </mat-select>
+                    </div>
+
+                </div>
+
+                <!-- Right side -->
+                <div class="right-column">
+
+                    <!-- <div class="custom-form-field">
+                        <label class="custom-label" for="cSectionName">Section Name</label>
+                        <input type="text" class="custom-input" id="cSectionName" [(ngModel)]="cSection" required>
+                    </div> -->
+
+                    <!-- Mechanic Name -->
+                    <!-- <div class="custom-form-field">
+                        <label class="custom-label" for="nMechnicID">Mechanic Name</label>
+                        <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;" 
+                            name="nMechnicID" value="{{selectedMechanic.cName}}" placeholder="{{cMechanicName}}"[(ngModel)]="selectedMechanic.nUserID">
+                            
+                            <mat-option *ngFor="let id of mechanicList | async" [value]="id.nUserID" > 
+                                {{id.cName}}
+                            </mat-option>
+                        </mat-select>
+                    </div> -->
+
+                    <!-- Group SMS -->
+                    <!-- <div class="custom-form-field">
+                        <label class="custom-label" for="nMechnicID">Group SMS</label>
+                        <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;" 
+                        [formControl]="group" multiple>
+                            <mat-option *ngFor="let group of groupSMSList" [value]="group">{{group.cName}}</mat-option>
+                        </mat-select>
+                    </div> -->
+
+                </div>
+            </div>
+
+        </div>
+        <div class="mat-dialog-actions">
+            <button class="save-button" [mat-dialog-close]="false" (click)="savebutton()">Save</button>
+            <button class="cancel-button" [mat-dialog-close]="false">Cancel</button>
+        </div>
+    </mat-card>
+</div>

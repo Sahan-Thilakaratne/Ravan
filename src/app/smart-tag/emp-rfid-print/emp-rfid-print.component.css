@@ -1,0 +1,81 @@
+.rfid-print-container {
+    padding: 20px;
+    background-color: #f5f5f5;
+  }
+  
+  .rfid-print-card {
+    width: 350px;
+   
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .rfid-print-card mat-card-header {
+    background-color: #0697a1;
+    color: white;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    padding: 8px;
+  }
+  
+  .rfid-print-card mat-card-title {
+    font-size: 20px;
+    text-align: center;
+  }
+  
+  .rfid-print-form {
+    padding: 20px;
+  }
+  
+  .rfid-print-form .mat-form-field {
+    width: 100%;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-label {
+    color: #0697a1;
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-input-element {
+    color: #333;
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-form-field-underline {
+    background-color: #0697a1;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-form-field-ripple {
+    background-color: #0697a1;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-form-field-label {
+    color: #0697a1;
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-form-field-label.mat-form-field-empty {
+    color: rgba(6, 151, 161, 0.5);
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .mat-form-field .mat-form-field-label.mat-form-field-empty.mat-form-field-invalid {
+    color: rgba(6, 151, 161, 0.5);
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .custom-button {
+    background-color: #0697a1;
+    color: white;
+    font-size: 12px;
+  }
+  
+  .rfid-print-form .custom-button:hover {
+    background-color: #057a8a;
+  }
+
+  .mat-card-header{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }

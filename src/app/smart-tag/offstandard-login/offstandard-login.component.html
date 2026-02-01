@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="rfid-container">
+    <div class="icon">
+      <mat-icon>wifi</mat-icon>
+    </div>
+    <div class="text" style="color: gray">
+      Scan the RFID card or Enter EPF number
+    </div>
+    <input
+      #rfidInput
+      type="text"
+      id="rfid-number"
+      [(ngModel)]="rfid"
+      (keyup)="onChangeRFID($event)"
+      class="custom-input"
+      placeholder=""
+      (keydown.enter)="onSubmit()"
+      autocomplete="off"
+    />
+  </div>
+  <div class="epf-container">
+    <label class="epf-label">EPF NUMBER</label>
+    <input
+      type="text"
+      class="epf-input"
+      placeholder="Enter EPF Number"
+      disabled
+      value="{{ keyInput }}"
+    />
+  </div>
+</div>
+<app-numberpad
+  [(inputValue)]="keyInput"
+  (onSubmitInput)="onSubmit()"
+  (keyPressChange)="onKeyPress()"
+></app-numberpad>

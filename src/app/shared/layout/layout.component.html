@@ -1,0 +1,298 @@
+<ng-container *ngFor="let menu of menus">
+<div class="news">
+  <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+  </div>
+   
+  <div class="navbar-container" [class.example-is-mobile]="mobileQuery.matches">
+    
+    <!-- Top navbar -->
+  <mat-toolbar class="navbar" color="white">
+   
+      <button mat-icon-button (click)="snav.toggle()">
+        <mat-icon id="mi">☰</mat-icon>
+  <img src="assets/images/STS.png" height="39px">
+  </button>
+   
+      <a class="navbar-brand" [routerLink]="['/']" matTooltip="Home">
+  <div fxFlex fxLayout="row" fxLayoutAlign="flex-start">
+  <!-- <img class="img-fluid" src="assets/images/star_logo.svg"> -->
+  <div fxFlex fxLayout="row" fxLayoutAlign="center center">
+  </div>
+  </div>
+  </a>
+  <span class="navbar-spacer"></span>
+   
+      <mat-menu #notificationMenu="matMenu" xPosition="before" yPosition="above" [overlapTrigger]="false">
+  </mat-menu>
+   
+      <mat-menu #userMenu="matMenu" xPosition="before" yPosition="above" [overlapTrigger]="false">
+  <a mat-menu-item [routerLink]="['/account/profile']">
+  <mat-icon>person</mat-icon>
+  <span>Account</span>
+  </a>
+  <a mat-menu-item [routerLink]="['/auth/login']">
+  <mat-icon>exit_to_app</mat-icon>
+  <span>Log out</span>
+  </a>
+  </mat-menu>
+  </mat-toolbar>
+   
+    <mat-sidenav-container class="navbar-sidenav-container">
+  <!-- Side nav -->
+  <mat-sidenav #snav [opened]="!mobileQuery.matches" [mode]="mobileQuery.matches ? 'over' : 'side'"
+        [fixedInViewport]="mobileQuery.matches" fixedTopGap="56" class="sidenav">
+
+        <div id="Gap" style="height: 2px; background-color: white;">
+  </div>
+   
+        <mat-nav-list>
+          <!-- *ngIf="isPID(1, 2)" -->
+  <!-- <h3 mat-subheader>Home</h3> -->
+  <div id="curve" style="border-radius: 4px !important;">
+    
+  <a mat-list-item [routerLink]="['/dashboard']" *ngIf="isPID(1, 3) || isPID(2, 4) && menu.Home" routerLinkActive="active"  (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon></mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/Home_Icon.PNG" height="18px;"> -->
+  <img src="assets/images/home.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;HOME
+  </p>
+  </a>
+  </div>
+   
+
+
+  <!-- <a mat-list-item [routerLink]="['/smartTag/emp-rfid-assignment']" routerLinkActive="active" (click)="snav.toggle()">
+   
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  
+        <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Employee RFID Assignment
+        </p>
+      </a>
+    
+      <a mat-list-item [routerLink]="['/smartTag/emp-rfid-print']" routerLinkActive="active" (click)="snav.toggle()">
+        
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+
+        <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Employee RFID Print
+        </p>
+      </a> -->
+
+     
+
+
+    
+   
+
+  
+   
+          <a mat-list-item [routerLink]="['/smartTag/pending-bundles']" *ngIf="isPID(2, 4) && menu.Generate_RFID" routerLinkActive="active" (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon>queue</mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/MYC.PNG" height="18px;"> -->
+  <img src="assets/images/generate.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Generate RFID
+  </p>
+  </a>
+   
+  <a mat-list-item [routerLink]="['/smartTag/pending-rfid']" *ngIf="isPID(2, 4) && menu.Assign_RFID" routerLinkActive="active" (click)="snav.toggle()">
+        <!-- <mat-icon mat-list-icon>announcement</mat-icon> -->
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        <!-- <img src="assets/images/DB.PNG" height="15px;"> -->
+        <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Assign RFID
+        </p>
+      </a>
+
+      <a mat-list-item [routerLink]="['/smartTag/rfidScanning']" *ngIf="isPID(1) || isPID(2, 4) && menu.Scan_RFID" (click)="snav.toggle()">
+        <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+        <img src="assets/images/scan.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Scan RFID
+        </p>
+        </a>
+        <!-- isPID(2, 4) &&  -->
+        <!-- *ngIf="menus[0].Print_RFID"  -->
+        <a mat-list-item [routerLink]="['/smartTag/printing']" 
+        *ngIf="isPID(2, 4) && menu.Print_RFID" 
+        routerLinkActive="active" 
+        (click)="snav.toggle()">
+       <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+         <img src="assets/images/print.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Print RFID
+       </p>
+     </a>
+     
+     
+
+        
+        <a mat-list-item  *ngIf="isPID(2, 4) && menu.Check_RFID" (click)="openDialogBox()">
+        <!-- <mat-icon mat-list-icon>queue</mat-icon> -->
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        <!-- <img src="assets/images/MYC.PNG" height="18px;"> -->
+        <img src="assets/images/validation.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Check RFID
+        </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/smartTag/off-standard-requests-manage']" *ngIf="isPID(3) || isPID(2, 4) && menu.Off_Std_Monitoring" routerLinkActive="active" (click)="snav.toggle()">
+        <!-- <mat-icon mat-list-icon>queue</mat-icon> -->
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        <!-- <img src="assets/images/MYC.PNG" height="18px;"> -->
+        <img src="assets/images/equalizer.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Off-Std Monitoring
+        </p>
+        </a>
+
+       <a mat-list-item [routerLink]="['/smartTag/bundletracking']" *ngIf="isPID(2, 4) && menu.Bundle_Tracking" (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+  <img src="assets/images/bundle.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Bundle Tracking
+  </p>
+  </a>
+   
+ <a mat-list-item [routerLink]="['/smartTag/day-incentive-entry']" *ngIf="isPID(2, 4) && menu.Incentive_Entry" (click)="snav.toggle()">
+        
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        
+        <img src="assets/images/day.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Day Incentive Entry
+        </p>
+        </a> 
+      
+              
+             
+  
+   
+    
+   
+   
+   
+     
+   
+   
+  
+   
+
+   
+          <a mat-list-item [routerLink]="['/smartTag/masterline']" *ngIf="isPID(2, 4) && menu.Master_Line" (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+  <img src="assets/images/ml.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Master Line
+  </p>
+  </a>
+   
+ 
+   
+          <a mat-list-item [routerLink]="['/smartTag/stylemaster']" *ngIf="isPID(2, 4) && menu.Style_Master" (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+
+  <img src="assets/images/style.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Style Master
+
+  </p>
+  </a>
+   
+
+   
+          <a mat-list-item [routerLink]="['/smartTag/clocking']" *ngIf="isPID(3) || isPID(2, 4) && menu.Clocking" routerLinkActive="active" (click)="snav.toggle()">
+  <!-- <mat-icon mat-list-icon>queue</mat-icon> -->
+  <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+  <!-- <img src="assets/images/MYC.PNG" height="18px;"> -->
+  <img src="assets/images/clock.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Clocking
+  </p>
+  </a>
+   
+
+   
+
+  <a mat-list-item [routerLink]="['/smartTag/reports']" *ngIf="isPID(2, 4)&& menu.Reports" (click)="snav.toggle()">
+    <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+    <img src="assets/images/bundle.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Reports
+    </p>
+    </a>
+   
+    <a mat-list-item [routerLink]="['/smartTag/terminal-information']" *ngIf="isPID(1, 3) || isPID(2, 4) && menu.Terminal_Information" (click)="snav.toggle()">
+        <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+        <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+        <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+        <img src="assets/images/day.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Terminal Info
+        </p>
+        </a>
+
+        <a mat-list-item [routerLink]="['/smartTag/line-details']" *ngIf="isPID(1, 2, 3, 4) && menu.Line_Details" (click)="snav.toggle()">
+          <!-- <mat-icon mat-list-icon>person</mat-icon> -->
+          <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+          <!-- <img src="assets/images/HR.PNG" height="15px;">&nbsp; -->
+          <img src="assets/images/day.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Line Details
+          </p>
+          </a>
+  
+
+          
+  <a mat-list-item [routerLink]="['/smartTag/emp-rfid-assignment']" routerLinkActive="active" *ngIf="isPID(1, 2, 3, 4) && menu.Emp_RFID_Assign" (click)="snav.toggle()">
+    <!-- <mat-icon mat-list-icon>announcement</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/DB.PNG" height="15px;"> -->
+    <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Emp RFID Assign
+    </p>
+
+  </a>
+
+  <a mat-list-item [routerLink]="['/smartTag/emp-rfid-print']" routerLinkActive="active" *ngIf="isPID(2, 4) && menu.Emp_RFID_Print" (click)="snav.toggle()">
+    <!-- <mat-icon mat-list-icon>announcement</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/DB.PNG" height="15px;"> -->
+    <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Emp RFID Print
+    </p>
+  </a>
+
+  <a mat-list-item [routerLink]="['/smartTag/user-role-management']" routerLinkActive="active" *ngIf="isPID(2, 4) && menu.User_Role_Management"(click)="snav.toggle()">
+    <!-- <mat-icon mat-list-icon>announcement</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/DB.PNG" height="15px;"> -->
+    <img src="assets/images/assign.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Users & Roles
+
+    </p>
+  </a> 
+
+
+  <a mat-list-item [routerLink]="['/smartTag/big-screen']" *ngIf="isPID(1, 2, 3, 4) && menu.BigScreen" routerLinkActive="active" (click)="snav.toggle()">
+    <!-- <mat-icon mat-list-icon>queue</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/MYC.PNG" height="18px;"> -->
+    <img src="assets/images/equalizer.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Big Screen
+    </p>
+    </a>
+
+  <a mat-list-item [routerLink]="['/auth/login']" *ngIf="isPID(1, 3) || isPID(2, 4) && menu.Logout">
+
+    <!-- <mat-icon mat-list-icon>exit_to_app</mat-icon> -->
+    <p mat-line style="color: white; font-weight: 500; font-family: alexandria;">
+    <!-- <img src="assets/images/FAQ.PNG" height="15px;"> -->
+    <img src="assets/images/logout.png" height="20px" width="20px">&nbsp;&nbsp;&nbsp;Logout
+    </p>
+    </a>
+
+   
+          <mat-divider></mat-divider>
+  <!-- <h3 mat-subheader>Resources</h3>
+  <a id="push-bottom" mat-list-item [routerLink]="['/about']" routerLinkActive="active">
+  <mat-icon mat-list-icon>
+              info_outline
+  </mat-icon>
+  <p mat-line>About</p>
+  </a> -->
+  </mat-nav-list>
+  </mat-sidenav>
+   
+      <!-- Main content -->
+  <mat-sidenav-content class="sidenav-content">
+  <div class="progress-bar-container">
+  <mat-progress-bar color="accent" mode="indeterminate" *ngIf="spinnerService.visibility | async">
+  </mat-progress-bar>
+  <!-- <mat-spinner class="spinner" [diameter]="50" *ngIf="showSpinner"></mat-spinner> -->
+  </div>
+  <router-outlet></router-outlet>
+  </mat-sidenav-content>
+  </mat-sidenav-container>
+   
+  </div>

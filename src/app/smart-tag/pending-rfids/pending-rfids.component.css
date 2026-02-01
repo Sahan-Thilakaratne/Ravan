@@ -1,0 +1,265 @@
+ /* Typography */
+h1, h2,h3 {
+  font-family: var(--font-family-base);
+}
+
+.filter{
+    width: 70px;
+}
+
+.find-label-hint{
+  padding-left: 20px;
+
+}
+
+.divider {
+    border-bottom: 1px solid #ccc; 
+}
+
+#table-heading{
+  color: black;
+}
+
+.mat-field-extended{
+  width: 90px !important;
+  text-align: center;
+  padding-right: 2px;
+}
+
+.mat-row-selected{
+  background-color: var(--background-color);
+  color: white;
+}
+
+.mat-row-selected .mat-cell{
+  color: white;
+  
+}
+
+td .mat-cell {
+  height: 30px; /* Adjust this value to set your desired height */
+  line-height: 20px; /* This centers the text vertically */
+}
+
+.button-find-textfield{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: auto;
+}
+
+#toggle-check{
+  margin-left: 30px;
+  margin-bottom: 10px;
+  color: gray;
+  
+}
+
+.custom-text-field input {
+  border: 1px solid var(--focused-color); 
+  transition: border-color 0.3s ease;
+  border-radius: 5px;
+  text-align: center;
+
+}
+
+.custom-text-field input:focus {
+  outline: transparent;
+  border-color: var(--background-color); 
+  transition: border-color 0.2s ease-out; 
+}
+
+.bundle-no {
+
+  color: gray;
+  font-size: 12px; 
+  font-family: "Alexandria", sans-serif;
+  margin-top: 10px;
+  
+
+}
+
+.custom-text-field {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  transition: 0.2s;
+  margin-left: 20px;
+  margin-bottom: 15px;
+}
+
+.custom-input {
+  width: 100%; 
+}
+
+.find-text-field {
+    padding-left: 50px;
+    color: grey;
+    text-align: center;
+}
+
+.filter-bundle-number{
+    padding-left: 50px;
+    margin-top: 10px;
+    color: grey;
+    text-align: center;
+}
+
+#scan-button-holder
+{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: row-reverse;
+  margin-bottom: 10px;
+}
+
+.scan-button{
+  background-color:var(--background-color) ;
+  color:rgb(255, 255, 255);
+  transition: 0.3s;
+  font-size: 5px;
+}
+
+.scan-button:hover{
+  border: solid black 1px;
+  color:var(--focused-color);
+  background-color:black;
+}
+
+.scan-button-text{
+  color: var(--focused-color);
+  padding-top: 10px;
+  padding-right: 20px;
+  font-size: 12px;
+}
+
+input::placeholder {
+  color: grey; /* Placeholder color */
+}
+
+.container{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-cell{
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.select-all-btn {
+    width:100px;
+    height: 44px;
+    margin-left: 2px;
+    background-color: rgb(150, 148, 148);
+    color: aliceblue;
+    margin: auto;
+    margin-right:2px;
+    padding-top: 6px;
+}
+
+.generate-button-box{
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+}
+
+.generate-button{
+    width:100px;
+    height: 44px;
+    margin-left: 2px;
+    background-color: var(--background-color) ;
+    color: white;
+    margin-right: 50px;
+}
+
+.Alexandria-bold {
+    font-family: "Alexandria", sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    background-color: white;
+    font-style: normal;
+    padding-top:15px;
+}
+
+.toggle-container{
+  margin-left: 20px;
+  margin-bottom: 10px;
+}
+
+  @media screen and (min-width: 576px) and (max-width: 767px) {
+    .button-find-textfield{
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      
+      .find-text-field {
+          padding-left: 100px;
+          padding-top: 5px;
+          color: grey;
+          text-align: center;
+      }
+
+      .filter-bundle-number{
+        padding-left: 50px;
+        margin-top: 20px;
+        color: grey;
+        text-align: center;
+    }
+
+      .bundle-no{
+        margin-top: 10px;
+      }
+      
+  }
+  @media screen and (min-width: 768px) and (max-width: 991px) {
+    .button-find-textfield{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .find-text-field {
+        padding-left: 50px;
+        padding-top: 5px;
+        color: grey;
+        text-align: center;
+    }
+
+    .filter-bundle-number{
+      padding-left: 50px;
+      margin-top: 20px;
+      color: grey;
+      text-align: center;
+  }
+
+  }
+
+  @media screen and (min-width: 992px) and (max-width: 1199px) {
+    .button-find-textfield{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .find-text-field {
+        padding-left: 50px;
+        padding-top: 5px;
+        color: grey;
+        text-align: center;
+    }
+
+    .filter-bundle-number{
+      padding-left: 50px;
+      margin-top: 20px;
+      color: grey;
+      text-align: center;
+  }
+  }
+
+

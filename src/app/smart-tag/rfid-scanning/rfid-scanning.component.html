@@ -1,0 +1,375 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+<div class="mat-container" fxLayout="row" fxLayoutAlign="center none" [ngStyle]="!showKeyboard?{'margin-bottom':'230px'}:{}">
+
+  <div fxFlex="95%">
+      <mat-card class="Mat" fxFlex="99%">
+
+
+<h2 id="table-heading">RFID Scanning</h2>
+<!--<a type="button" (click)="showHideKeyboard()" style="color: blue; text-align: right;"><img src="assets/images/keyboard.png" height="50px" width="50px"></a>-->
+
+<div class="main-container">
+<div class="container">
+
+   <!-- <div class="sub-container">
+
+        <div class="label">Line No.</div>
+
+            <div id="dropdown">
+                <ngx-select-dropdown [instanceId]="'instance1'" (change)="selectionChangedLine($event)" [multiple]="false" [(ngModel)]="dataModelLine" [config]="config" [options]="lineNoDropdownList" ></ngx-select-dropdown>
+            </div>
+
+          
+
+    </div> -->
+
+    <div class="sub-container">
+
+      <mat-form-field class="selection-options">
+        <mat-label>Line No.</mat-label>
+        <mat-select (selectionChange)="onLineChange($event)" [(value)]="selectDefaultLine" [disabled]="isDropdownListsDisabled">
+          <mat-option *ngFor="let line of lineNoDropdownList2" [value]="line.value" >{{line.viewValue}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="selection-options">
+        <mat-label>Operation</mat-label>
+        <mat-select (selectionChange)="onOperationChange($event)" [(value)]="selectDefaultOperaion">
+          <mat-option *ngFor="let operation of operationDescriptionDrodownList2" [value]="operation.value" >{{operation.viewValue}}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+  </div>
+
+    <!--<div class="sub-container">
+
+      <div class="label">Operation:</div>
+      <div id="dropdown">
+          <ngx-select-dropdown [instanceId]="'instance1'" (change)="selectionChangedDes($event)" [multiple]="false" [(ngModel)]="dataModelDes" [config]="config" [options]="operationDescriptionDrodownList"></ngx-select-dropdown>
+      </div>
+
+      
+ 
+   </div> -->
+
+
+  <!--<div class="sub-container">
+
+      <div class="label">RFID No.</div>
+
+          <div id="dropdown">
+              <input  [(ngModel)]="inputValue" type="text" (input)="onInputChange($event)">
+          </div>
+
+    </div>-->
+<div class="rfid-container">
+  <mat-form-field id="rfid-input" class="forminput" appearance="outline">
+    <mat-label>RFID No
+        <span style="color: red;">*</span>
+    </mat-label>
+    <input #rfidInput type="text" matInput placeholder="Enter RFID" [(ngModel)]="inputValue"  (keyup.enter)="onInputChange()">
+</mat-form-field>
+
+ 
+    <label class="toggle">
+        <input type="checkbox" [checked]="active" (change)="onToggle()" [disabled]="!toggleButtonActiveness">
+        <span class="slider"></span>
+        <!--<span class="label">{{ label }}</span>-->
+      </label>
+  </div>
+
+  
+
+</div>
+
+<!--------------------------------------------------------------------------------------------------------->
+
+<div class="container">
+
+
+  
+
+  <!--<div class="sub-container">
+    <div class="label">Bundle QTY.</div>
+        <div id="dropdown">               
+             <input type="text" [(ngModel)]="bundleQty" readonly> 
+        </div> 
+  </div>-->
+
+  <div class="sub-container">
+    <mat-form-field class="forminput" appearance="outline">
+      <mat-label>Bundle QTY.
+          <span style="color: red;">*</span>
+      </mat-label>
+      <input type="text" matInput placeholder="" [(ngModel)]="bundleQty" readonly>
+    </mat-form-field>
+    <mat-form-field class="forminput" appearance="outline">
+      <mat-label>Scan QTY.
+          <span style="color: red;">*</span>
+      </mat-label>
+      <input #scanQTY id="scanQTY" type="text" matInput placeholder="Enter ScanQTY" [(ngModel)]="balanceQty" [disabled]="!active" 
+      (input)="onInputChangeCalculateBal($event)" (input)="onKeyboardInputChange($event)" (focus)="onInputFocus($event)">
+  </mat-form-field>
+  <mat-form-field class="forminput" appearance="outline">
+    <mat-label>Balance.
+        <span style="color: red;">*</span>
+    </mat-label>
+    <input type="text" matInput placeholder="" [(ngModel)]="balance" [disabled]="!active" readonly>
+  </mat-form-field>
+  </div>
+  
+  
+<div class="sv-button-holder">
+  <button id="save-btn" mat-flat-button [style.background-color]="active ? '#0697a1' : 'inherit'" [disabled]="!active" (click)="handleSaveButton()">Save</button>
+</div>
+    
+
+
+
+</div>
+
+
+<!-------------------------------------------------------------------------------------------------------------------------------------------->
+
+<div class="container">
+
+  <div class="sub-container">
+
+    <div class="label">Date:</div>
+         
+      <input type="date" [min]="minDate" [max]="maxDate" [(ngModel)]="date" disabled="true">
+        
+    </div>
+
+  <!--<div class="sub-container">
+
+      <div class="label">Hour:</div>
+          <div style="width: 100%;">
+    
+              <ngx-number-spinner 
+                  [value]="1"
+                  (change)="change($event)" 
+                  [min]="1"
+                  [max]="24">
+              </ngx-number-spinner>
+          </div>
+  </div>-->
+
+  <div class="space">
+    
+  </div>
+
+  <div class="sub-container">
+
+    <div class="label">No of cards scanned: </div>
+    <div style="color: crimson; font-weight: bold; font-size: larger;">{{ noOfScannedCards }}</div><br>
+    <div class="label">Total scanned QTY: </div>
+    <div style="color: crimson; font-weight: bold; font-size: larger;">{{ sumOfScannedQty }}</div>
+
+  </div>
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+<hr class="divider">
+
+<div class="button-container">
+<div class="table-container"> 
+
+  <button mat-flat-button color="accent" style="background-color: #0697a1;" (click)="openPopup()">Submit</button>
+</div>
+
+<div class="clr-table-btn-holder">
+<button id="clr-tbl-btn" style="background-color: #0697a1;" (click)="clearTable()" mat-stroked-button><img  src="assets/images/refresh.png" style="width: 25px;height: 25px;" matSuffix></button>
+</div>
+
+</div>
+
+
+<!--<div class="clr-table-btn-holder">
+  <button id="clr-tbl-btn" mat-flat-button color="accent" style="background-color: #0697a1;" (click)="clearTable()">Clear Table</button>
+  </div>-->
+<div class="table-container">
+<mat-card>
+    <mat-card-content>
+
+
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8" mat-auto-size>
+        
+            <!--<ng-container matColumnDef="RFID GenID">
+                <th mat-header-cell *matHeaderCellDef> RFID GenID
+                  
+                </th>
+                
+                
+                <td mat-cell *matCellDef="let element" > {{element.nRFID_GenID}} </td>
+              </ng-container>-->
+
+              <ng-container matColumnDef="Delete">
+                
+                <th mat-header-cell *matHeaderCellDef> Delete </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > <button class="add-button" mat-stroked-button (click)="removeRecord(element.nBgbundle_nbr, element.rfidNumber)">
+                  <img  src="assets/images/delete_red.png" style="width: 25px;height: 25px;" matSuffix>
+              </button></td>
+               
+                
+              </ng-container>
+            
+          
+              <ng-container matColumnDef="BundleNo">
+                
+                <th mat-header-cell *matHeaderCellDef> BundleNo </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.nBgbundle_nbr}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="Operation">
+                
+                <th mat-header-cell *matHeaderCellDef> Operation </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.Operation}} </td>
+               
+                
+              </ng-container>
+
+              <!--<ng-container matColumnDef="StyleCode">
+                
+                <th mat-header-cell *matHeaderCellDef> StyleCode </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.nStyleCode}} </td>
+               
+                
+              </ng-container>-->
+
+              <ng-container matColumnDef="Section">
+                
+                <th mat-header-cell *matHeaderCellDef> Section </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.Section}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="BundleQuantity">
+                
+                <th mat-header-cell *matHeaderCellDef> BundleQuantity </th>
+                
+
+                <td mat-cell *matCellDef="let element" > {{element.BundleQuantity}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="ScanQty">
+                
+                <th mat-header-cell *matHeaderCellDef> ScanQty </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.BalanceQty}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="Balance">
+                
+                <th mat-header-cell *matHeaderCellDef> Balance </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.bal}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="Style">
+                
+                <th mat-header-cell *matHeaderCellDef> Style </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.cStyleNumber}} </td>
+               
+                
+              </ng-container>
+
+              
+
+              
+
+              <ng-container matColumnDef="Colour">
+                
+                <th mat-header-cell *matHeaderCellDef> Colour </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.Colour}} </td>
+               
+                
+              </ng-container>
+
+              <ng-container matColumnDef="CutNo">
+                
+                <th mat-header-cell *matHeaderCellDef> CutNo </th>
+                
+               
+                <td mat-cell *matCellDef="let element" > {{element.cCutNo}} </td>
+               
+                
+              </ng-container>
+
+              
+            
+
+              <tr mat-header-row *matHeaderRowDef="displayColumn"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayColumn;" [ngStyle]="{'background-color': isDuplicate(row.nBgbundle_nbr) ? 'lightcoral' : ''}">
+              </tr>
+              
+        
+        
+        </table>
+    </mat-card-content>
+</mat-card>
+</div>
+
+<mat-progress-bar mode="determinate" [value]="progressValue"></mat-progress-bar>
+
+
+
+</mat-card>
+</div>
+</div>
+
+<div [ngClass]="showKeyboard ? 'hide-keyboard' : ''" class="fixed-keyboard" >
+  <div class="simple-keyboard" ></div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  

@@ -1,0 +1,757 @@
+/* Green Theme */
+mat-card {
+    background-color: #12372A;
+}
+
+.hour {
+    background-color: #12372A;
+    border: 2px solid #12372A;
+}
+
+.totalProduction {
+    background-color: black;
+    border: 2px solid black;
+}
+
+.qty {
+    color: #12372A;
+}
+
+mat-card h2 {
+    color: #FBFADA;
+}
+
+.manPower-sub {
+    color: #fff901;
+    padding-bottom: 50px;
+}
+
+.footer-cards mat-card,
+.current-output-card,
+.run-rate-card,
+.incentive-card,
+.output-cards {
+    background-color: #436850;
+}
+
+.header-card2 {
+    background-color: #ADBC9F;
+    height: 1200px;
+    padding-top: 20px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.offStandard,
+.offStandardhours {
+    border: 2px solid #436850;
+    background-color: #436850;
+    
+}
+
+
+/* Blue Theme */
+
+/* mat-card{
+    background-color: #071330;
+}
+.hour, .totalProduction{
+    background-color: #071330;
+    border: 2px solid #071330;
+}
+
+.qty{
+    color: #071330;
+}
+
+mat-card h2{
+    color: #ffffff;
+}
+
+.manPower-sub{
+    color: #fff901;
+}
+
+.footer-cards mat-card, 
+.current-output-card, 
+.run-rate-card, 
+.incentive-card, 
+.output-cards{
+    background-color: #2e5293;
+}
+
+.header-card2{
+    background-color: #a6bdff; 
+}
+
+.offStandard{
+    border: 2px solid #2e5293;
+    background-color: #2e5293;
+} */
+/* -------------------------------------------------------------------- */
+
+.logo-card{
+    background-color: #fff;
+    height: auto;
+}
+div .headerRow{
+    margin: -30px;
+    /* padding-right: 50px; */
+}
+.logo-img{
+    height: auto;
+    width: 70%;
+}
+
+.date{
+    float: right;
+    padding-right: 50px;
+    margin-top: 150px;
+    font-size: 90px;
+    font-weight: bold;
+}
+
+.time{
+    float: right;
+    padding-right: 50px;
+    font-size: 90px;
+    margin-top: -150px;
+    font-weight: bold;
+}
+.big-screen-container {
+    align-items: center;
+    justify-content: center;
+    background-color: #ADBC9F;
+}
+
+mat-card {
+    /* width: auto; */
+    padding-left: 20px;
+    /* background-color: #12372A; new 1 */
+}
+
+.big-screen-container {
+    padding: 5px;
+}
+
+.header-card {
+    /* background-color: #3b3b3b; */
+    padding: 20px;
+    padding-left: 20px;
+    height: 170px;
+}
+
+.firstrow {
+    color: white;
+    font-size: 150px;
+    margin-left: 20px;
+    font-weight: bold;
+    /* padding-top: 70px; */
+    padding-top: 0px;
+}
+.logo-card,
+.header-card,
+.content-cards,
+.output-cards,
+.footer-cards {
+
+    margin-bottom: 10px;
+}
+
+.highlight {
+    color: #fff901;
+}
+
+.content-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    height: 950px;
+    /*new*/
+}
+
+.footer-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    height: 1100px;
+    margin-top: 10px;
+}
+
+.footer-cards mat-card {
+    /* background-color: #436850; new */
+    padding-left: 30px;
+}
+
+.efficiency p {
+    color: #fff901;
+}
+
+.today-output-grid {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    gap: 10px;
+    width: 4800px;
+    margin: 10px;
+    margin-top: 100px;
+}
+
+.summary h2 {
+    color: rgb(0, 0, 0);
+    font-weight: bold;
+    margin-top: 80px;
+    margin-left: -130px;
+}
+
+.rowlines {
+    color: white;
+    font-size: 150px;
+    padding-left: 10px;
+    font-weight: bold;
+    
+}
+.hourlyTarget{
+    text-align: center;
+    display: inline;
+    margin-left: 10px;
+}
+.todayOutput{
+    text-align: center;
+    display: inline;
+    margin-left: 1500px;
+}
+.hour-box {
+    text-align: center;
+    padding: 0px;
+    border-radius: 10px;
+    border-color: 2px solid #fff;
+    width: 0;
+
+}
+
+.hour-box p {
+    width: 300px;
+    height: 250px;
+    padding: 15px;
+    margin-bottom: 20px;
+    /* padding-bottom: 50px; */
+}
+
+.hour {
+
+    text-align: center;
+    /* border: 2px solid #12372A; new 2 */
+    font-weight: bold;
+    /* background-color: #12372A; new 3 */
+    padding: 50px 10px;
+    /*new*/
+    border-radius: 30px 30px 0 0;
+    /* width: auto; */
+    margin-bottom: 10px;
+
+}
+
+.numbersize {
+    font-size: 200px;
+    color: #fff;
+    font-weight: bold;
+    text-align: center;
+}
+
+.ordinalsize {
+    font-size: 100px;
+    vertical-align: top;
+    margin-left: 3px;
+    color: #fff
+}
+
+.qty {
+    font-size: 40px;
+    /*new*/
+    text-align: center;
+    border: 2px solid black;
+    /* border:2px solid #12372A; new */
+    font-weight: bold;
+    /* background-color: #12372A; new */
+    padding: 5px 0;
+    border-radius: 0 0 30px 30px;
+}
+
+.offStandardhours {
+    font-size: 40px;
+    /*new*/
+    color: #fff;
+    /* border: 2px solid #436850; */
+    /* border:2px solid #12372A; new */
+    font-weight: bold;
+    /* background-color: #436850;  */
+    padding: 5px 0;
+    border-radius: 0 0 30px 30px;
+    padding-top: 15px;
+    text-align: center;
+
+}
+
+.target-box {
+
+    text-align: center;
+    padding: 2px;
+    border-radius: 10px;
+    border-color: 2px solid #fff;
+    width: 100px;
+    height: 120px;
+    padding-bottom: 10px;
+}
+
+.target-box p {
+    /* width: 200px;
+    height: 100px;
+    padding-bottom: 30px;
+    margin-left: 200px;
+    margin-bottom: 150px;
+    font-size: 110px; */
+
+    width: 400px;
+    height: 270px;
+    margin-bottom: 10px;
+    font-size: 150px;
+    margin-top: 0px;
+    padding-left: 50px;
+    text-align: center;
+}
+
+.totalTarget {
+    /* padding-bottom: 20px; */
+    background-color: white;
+    /*new*/
+    border: 2px solid white;
+    /*new*/
+    color: #d00000bf;
+    font-size: 40px;
+    padding: 5px 0;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+    border-radius: 30px;
+    margin-bottom: 10px;
+    
+}
+
+.totalTarget span {
+    font-weight: bold;
+}
+.totalTarget span{
+    color: #000; /* Set a different color for "Variance:" if needed */
+    font-weight: bold;
+    font-size: 110px; /* Match the size of other text in the design */
+    margin-right: 100px; /* Add space between "Variance:" and the value */
+}
+
+.totalProduction {
+    /* background-color: #12372A; new 5 */
+    /* border: 2px solid #12372A; new 6 */
+    font-weight: bold;
+    font-size: 30px;
+    padding: 5px 0;
+    border-radius: 10px;
+    font-size: 30px;
+    text-align: center;
+    color: #fff901;
+    border-radius: 30px;
+    margin-bottom: 10px;
+    margin-top: 90px;
+    /*new*/
+    margin-left: 100px;
+}
+
+.totalProduction span {
+    font-weight: bold;
+
+}
+
+.summary {
+    width: 500px;
+    margin-top: 0px;
+    font-weight: bold;
+    color: #12372A;
+    /* margin-right: 80px; */
+}
+.variance {
+    font-size: 110px !important;
+    margin-left: -900px;
+    margin-top: 200px !important;
+    color: #0c271d;
+    
+}
+.vari p{
+    display: inline;
+    margin-right: -460px;
+    /* width: 400px;
+    height: 250px; */
+    margin-top: 20px;
+    text-align: center;
+    margin-top: -30px;
+}
+.variance-val
+{
+    /* background-color: rgb(255, 255, 255); */
+    border-radius: 30px;
+    color:#c7241f;
+    float: right;
+}
+.summary p {
+    color: #0c271d;
+    font-size: 110px;
+    /*new*/
+    padding-left: 0px;
+    text-align: left;
+    margin-top: 100px;
+    font-weight: bold;
+}
+
+.summary span {
+    color: red;
+    font-size: 150px;
+}
+
+.current-output-card,
+.run-rate-card,
+.incentive-card,
+.output-cards {
+    /* background-color: #436850; */
+    /* color: #fff; */
+    padding: 10px;
+    padding-left: 30px;
+}
+
+mat-card h2 {
+    /* color: #FBFADA; new */
+    font-size: 150px;
+    /*new*/
+    font-weight: bold;
+    padding: 50px 0px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+mat-card p {
+    /* color: white; */
+    font-size: 120px;
+    /*new*/
+    padding: 0px;
+    /*new*/
+    font-weight: normal;
+}
+
+.curentOutput,
+.runRate,
+.inc,
+.eff {
+    color: #fff;
+    font-weight: bold;
+    font-size: 30px;
+}
+
+.actual {
+    color: #fff901;
+    font-weight: bold;
+    font-size: 220px;
+}
+
+.target {
+    color: #fff;
+    /* font-weight: bold; */
+    font-size: 140px;
+
+}
+
+.runratehr {
+    color: #ffffff;
+    font-size: 140px;
+}
+
+.reqRunratehr {
+    color: #fff901;
+    font-size: 220px;
+    font-weight: bold;
+}
+
+.curentOutput {
+    font-size: 200px;
+    /* margin-top: -30px; */
+}
+
+
+/* .output-cards {
+    display: inline-block;
+    padding: 5px 10px;
+    background-color: #3b3b3b;
+    color: #fff;
+    margin-right: 15px;
+    border-radius: 4px;
+    border-color: #000;
+    width: 1880px;
+    height: 400px;
+    padding-left: 30px;
+}
+.output-cards h2{
+    color: white;
+} */
+
+.efficiency p {
+    color: #fff;
+}
+
+/* .eff span{
+    color: #fff901;
+    font-size: 140px;
+
+} */
+.effValue {
+    color: #ffffff;
+    font-size: 140px;
+}
+
+.actualEff {
+    color: #fff901;
+    font-size: 220px;
+    font-weight: bold;
+}
+
+.manPower-sub {
+    margin-top: 200px;
+    text-align: center;
+}
+
+.manPower-sub span {
+    /* color: #fff901; new */
+    font-size: 250px;
+    /*new*/
+    font-weight: bold;
+    /*new*/
+    text-align: center;
+}
+
+.emp {
+
+    font-size: 140px;
+    color: white;
+}
+
+.emp span {
+    font-size: 140px;
+    color: white;
+}
+
+.reqEmp {
+    margin-top: 0px;
+    font-size: 90px;
+    color: #fff;
+}
+
+.transEmp {
+    margin-top: 40px;
+    font-size: 90px;
+    color: #fff;
+}
+
+.reqEmp span,
+.transEmp span {
+    font-size: 140px;
+    color: white;
+}
+
+.wip {
+    font-size: 350px;
+    text-align: center;
+    color: #fff901;
+    font-weight: bold;
+}
+
+.allOffStandard {
+    margin-top: 200px;
+}
+
+.allOffStandard span {
+    font-size: 250px;
+    font-weight: bold;
+    color: #c7241f;
+    padding-top: 0px;
+    margin: 10px;
+}
+
+.machine {
+    margin-top: 50px;
+    margin-left: 300px;
+}
+
+.machinebreakdown {
+    font-size: 300px;
+    padding-left: 50px;
+    color: #c7241f;
+    font-weight: bold;
+}
+
+.blue-background {
+    background-color: rgb(255, 255, 255);
+    border: 1px solid rgb(255, 255, 255);
+    padding-bottom: 10px;
+    color: #000000;
+    font-size: 80px;
+}
+
+.red-background {
+    background-color: #000000;
+    color: #fff901;
+    font-size: 80px;
+}
+
+.setting {
+    float: right;
+    padding-right: 10px;
+    height: 20px;
+    width: 20px;
+}
+
+.label {
+    float: right;
+    padding-right: 10px;
+    font-size: 90px;
+    /* padding-top: 10px; */
+    padding-top: 70px;
+    display: inline-flex; /* Keeps content inline */
+    align-items: center; /* Vertically align text */
+    color: #ffffff; /* Default text color */
+
+}
+
+.label img {
+    margin-bottom: 40px;
+
+}
+   
+.gap{
+    color:#12372A;
+}
+  .label .highlight {
+    color: #fff901; /* Yellow color for the number */
+    font-weight: bold; /* Emphasize the number */
+    margin-left: 5px; /* Add spacing between text and number */
+  }
+
+.theme-selector {
+    font-size: 20px;
+}
+
+.heartbeat {
+    display: inline-block;
+    animation: heartbeat 2s infinite;
+}
+
+/* .custom-input{
+    width: 50px;
+    padding: 16px;
+    border: 1px solid rgb(31, 167, 148); 
+    background-color: #0c271d;
+    border-radius: 4px;
+    font-size: 10px;
+    text-align: center;
+    color:rgb(0, 0, 0) ;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+mat-option{
+    display: block;
+} */
+input{
+    padding: 10px;
+}
+
+input::placeholder{
+    color: #ffffff;
+    background-color: #12372A;
+}
+input:focus {
+    outline: none;
+    border: none;
+}
+.inputLineNumber{
+    background-color: #12372A;
+    color: #fff901;
+    font-size: 180px;
+    font-weight: bold;
+    border: none;
+    margin-bottom: 0px;
+    height: 100px;
+    width: 100px;
+    padding-top: 30px;
+
+}
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.flip {
+    display: inline-block;
+    animation: flipEffect 10s infinite;
+}
+
+.flip2 {
+    display: inline-block;
+    animation: flipEffect 3s infinite;
+}
+
+@keyframes flipEffect {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        transform: rotateY(90deg);
+    }
+
+    100% {
+        transform: rotateY(0deg);
+    }
+}
+
+.rotate {
+    display: inline-block;
+    animation: rotate360Effect 3s infinite;
+
+}
+
+@keyframes rotate360Effect {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(45deg);
+    }
+
+    50% {
+        transform: rotate(0deg);
+    }
+
+    75% {
+        transform: rotate(-45deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@media screen and (min-width: 992px) and (max-width: 1199px) {}
+

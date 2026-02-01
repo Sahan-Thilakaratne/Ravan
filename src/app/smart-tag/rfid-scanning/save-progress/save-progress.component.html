@@ -1,0 +1,13 @@
+<h2 mat-dialog-title style="color: #0697a1; text-align: center;">Saving scanned cards...</h2>
+<br>
+<div mat-dialog-content>
+    <!-- Uncomment the progress bar and progress value if you need them -->
+    <!--<mat-progress-bar mode="determinate" [value]="progressValue"></mat-progress-bar>
+    <h2 style="color: #0697a1; text-align: center;">Done: {{progressValue}} %</h2>-->
+</div>
+<div style="border-top: 1px solid #0697a1; margin-top: 20px; padding-top: 10px; text-align: center;">
+    <h2>{{message}}</h2>
+</div>
+<div mat-dialog-actions class="center-actions">
+    <button mat-button class="centered-button" (click)="closePopup()" [disabled]="!active">OK</button>
+</div>

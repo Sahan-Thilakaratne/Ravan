@@ -1,0 +1,119 @@
+<app-main-loading [visible]="isLoaded"></app-main-loading>
+<div>
+  <button
+    class="fixed-button"
+    [ngClass]="{ fixed: isScrolled }"
+    (click)="logout()"
+  >
+    Go Back
+  </button>
+</div>
+<div class="nav-btns">
+  <div *ngFor="let button of navigationButtons">
+    <button
+      class=""
+      (click)="changeTheUserType(button.btn_value)"
+      [ngStyle]="
+        selectedUserType === button.btn_value
+          ? { 'background-color': 'rgb(21, 138, 122)', color: 'white' }
+          : {}
+      "
+    >
+      {{ button.btn_desc }}
+    </button>
+  </div>
+</div>
+<div *ngIf="filteredItems.length === 0 && !isLoaded" class="no-items-message">
+  No pending requests to display
+</div>
+<div class="select-container">
+  <div
+    style="display: flex; justify-content: start; width: 100%; margin-top: 10px"
+  >
+    <button
+      style="
+        background-color: #fe0000 !important;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        margin: 5px;
+        margin-left: 20px;
+        box-sizing: border-box;
+      "
+      *ngIf="selectItems.length > 0"
+      (click)="clearSelected()"
+    >
+      Unselect All
+    </button>
+  </div>
+  <div class="custom-form-field" *ngIf="filteredItems.length !== 0">
+    <label class="custom-label" for="cSupervisorName">Available Users</label>
+    <mat-select
+      [(ngModel)]="selectedPerson"
+      (selectionChange)="onUserSelected($event)"
+    >
+      <mat-option *ngFor="let person of PersonList | async" [value]="person">
+        {{ person.cFirstName }} {{ person.cLastName }}
+      </mat-option>
+    </mat-select>
+  </div>
+</div>
+
+<div class="request-list" *ngIf="!isLoaded">
+  <div
+    *ngFor="let item of filteredItems"
+    class="request-item"
+    [ngStyle]="
+      item.confimationStatus
+        ? { 'background-color': '#FFDE95', color: 'black' }
+        : {}
+    "
+  >
+    <div class="item-info">
+      <!-- <div
+        class="item-number"
+        [ngClass]="{ 'item-number-stopped': null === item.JobStart }"
+        [ngStyle]="
+          item.confimationStatus
+            ? { 'background-color': 'white', color: 'black' }
+            : {}
+        "
+      >
+        {{ item.TransID }}
+      </div> -->
+      <div class="item-description">
+        Description : <b>{{ item.cOffStandardDescription }}</b>
+      </div>
+      <div class="item-description">
+        User Name : <b>{{ item.FistName }}{{ item.LastName }}</b>
+      </div>
+      <div class="item-description">
+        Job Assign To : <b>{{ item.JobResponsible }}</b>
+      </div>
+      <div class="item-description">
+        Job Requested On : <b>{{ item.JobRequestOn }}</b>
+      </div>
+      <div *ngIf="item.JobStart" class="item-description">
+        Job Started On : <b>{{ item.JobStart }}</b>
+      </div>
+      <div *ngIf="item.hoursSinceStart" class="item-description">
+        Time Spent : <b>{{ item.hoursSinceStart }}</b>
+      </div>
+    </div>
+    <div class="item-actions">
+      <button
+        (click)="confirmProcess(item)"
+        [ngClass]="{ 'cancel-btn': item.confimationStatus }"
+      >
+        {{ item.startButtonDesc }}
+
+        <img src="assets/images/close_plain.png" style="margin-left: 5px;" height="18" width="18" *ngIf="item.confimationStatus">
+        <img src="assets/images/sync.png" style="margin-left: 5px;" height="20" width="20" *ngIf="!item.confimationStatus">
+      </button>
+      <button (click)="onSubmit()" id="confirm" *ngIf="item.confimationStatus">
+        Confirm
+        <img src="assets/images/check_plain.png" style="margin-left: 5px;" height="20" width="20">
+      </button>
+    </div>
+  </div>
+</div>

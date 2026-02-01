@@ -1,0 +1,141 @@
+/* Container and form layout */
+#container {
+  
+  width: 600px;
+  margin: 20px auto 0;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: Arial, sans-serif;
+}
+#title{
+  margin-top: 10px;
+}
+
+h1 {
+  font-size: 18px;
+  color: #333;
+  text-align: left;
+  margin: 0;
+  padding: 10px 0px;
+  border-radius: 8px;
+  padding-left: 220px;
+}
+
+/* Flex container for columns */
+.form-container {
+  display: flex;
+  gap: 40px;
+}
+
+/* Left and right column styling */
+.left-column,
+.right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h2 {
+  font-size: 14px;
+  color: #555;
+  margin: 10px 0 5px;
+}
+
+mat-form-field {
+  width: 108%;
+  margin-bottom: 10px;
+}
+
+mat-label {
+  font-size: 12px;
+  color: #777;
+  
+}
+
+input[type="text"] {
+  min-width: 100%;
+  padding: 6px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Buttons */
+button.green-button {
+  background-color: #0797a0;
+  color: white;
+  font-size: 12px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  width: 300px;
+}
+
+button.green-button:hover {
+  background-color: #0797a0;
+}
+
+/* Adjust gap for inner columns */
+div[style*="flex"] {
+  gap: 10px;
+}
+
+#incentiveAmount{
+  padding-top: 95px;
+}
+
+*{color:#05555c}
+
+@media (max-width: 768px){
+  #title{
+    margin-top: 10px;
+  }
+
+   #container {
+    width: 90%;
+    padding: 10px;
+    margin: 0 auto;
+    
+  } 
+
+  
+  .form-container {
+    flex-direction: column;
+    gap: 20px;
+    height: 700px;
+  }
+  
+  h1 {
+    font-size: 16px;
+    text-align: center;
+    padding-left: 0px;
+  }
+
+  h2 {
+    font-size: 12px;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  input[type="text"] {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  button.green-button {
+    width: 90%;
+    font-size: 14px;
+    padding: 10px;
+  } 
+
+  #incentiveAmount{
+    padding-top: 0px;
+  }
+}

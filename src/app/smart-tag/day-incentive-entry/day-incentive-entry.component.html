@@ -1,0 +1,63 @@
+<div id="container" style="display: flex; justify-content: center; align-items: center; flex-direction: column; ">
+  <div id="title" style="text-align: center; width: 100%; ">
+    <h1 style=" background-color: #0797a0; "><b style="color:white !important; font-weight: 400;">Day Incentive Entry</b></h1>
+  </div>
+<br>
+  <div class="form-container">
+    <!-- Left Column: Date and Section -->
+    <div class="left-column">
+      <mat-form-field appearance="fill">
+        <mat-label>Current Date</mat-label>
+        <input id="selectiondate" matInput [matDatepicker]="picker" placeholder="Select a date" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <div>
+        <h2><label for="ProposedAmountLabel">Proposed Incentive</label></h2>
+        <input id="ProposedvalueLabel" type="text" [(ngModel)]="Proposedvalue" [(ngModel)]="updateincentive" placeholder="Enter Proposed Incentive" style="height: 30px;"/>
+      </div>
+        <br>
+        <br><h1 style="color:#05555c; font-weight: 500; padding-left: 0px;">Earned Incentive</h1><br>
+     
+        Date:
+        <mat-form-field appearance="fill">
+          <mat-label>Select the Date</mat-label>
+          <input matInput [matDatepicker]="picker" placeholder="Select a date" [(ngModel)]="selectedDate" (ngModelChange)="onDateChange()">
+          <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+      <!-- <button mat-button (click)="OnButtonClicked()" class="green-button">Load Data</button> -->
+    </div>
+
+    <!-- Right Column: Proposed Amount and Incentive Amount -->
+    <div class="right-column">
+
+
+      <mat-form-field appearance="fill">
+        <mat-label>Section Name</mat-label>
+        <mat-select id="selection" [(ngModel)]="selectedSection" (selectionChange)="onSelectionChange($event, $event.value)" name="section" required>
+          <mat-option *ngFor="let section of sections" [value]="section.nLineID" (click)="OnButtonClicked()">
+            {{ section.cSectionName }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <div>
+        <h2><label for="ForecastpcsLabel">Forecast pcs</label></h2>
+        <input id="ForecastpcsLabel" type="text" [(ngModel)]="Forecastpcsvalue" [(ngModel)]="updateForecastpcsvalue" placeholder="Forecast pcs" style="height: 30px;" />
+      </div>
+     
+      <div id="incentiveAmount">
+        <h2><label for="incentiveAmountLabel">Incentive Amount (Rs.)</label></h2>
+        <input id="incentiveAmountLabel" type="text" [(ngModel)]="incentiveAmount" placeholder="Enter Incentive Amount" style="height: 30px;" />
+      </div>
+      <br>
+
+    </div>
+
+    
+  </div>
+  <button mat-button class="green-button" (click)="OnSubmit()">Save</button>
+</div>

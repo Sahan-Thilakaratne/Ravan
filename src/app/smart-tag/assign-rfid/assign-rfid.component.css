@@ -1,0 +1,295 @@
+
+
+  /* Typography */
+h1, h2,h3 {
+    font-family: var(--font-family-base);
+}
+
+
+.divider {
+  border-bottom: 1px solid #ccc;
+  height: 3px;
+  width: 100%; 
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.dialog-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+
+.dialog-header h1{
+  color: grey;
+}
+
+.checkbox-container{
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#filter-enable{
+
+  margin-bottom: 5px;
+  margin-right: 10px;
+}
+
+#filter-text{
+  color: grey;
+  margin-right: 30px;
+  margin-left: 10px;
+  margin-top: 15px;
+  font-family: "Alexandria", sans-serif;
+}
+
+
+.progress-indicator{
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding-top: 20px;
+}
+.progress-text{
+  color: grey;
+  margin-right: 30px;
+  margin-left: 10px;
+  margin-bottom: 5px;
+}
+.mat-progress-bar { 
+  height: 5px; 
+  background-color: green;
+}
+
+::ng-deep .mat-progress-bar .mat-progress-bar-fill::after{
+  background-color: rgb(21, 138, 122)!important;
+}
+
+::ng-deep .mat-progress-bar:hover{
+  background-color: lightgray; /* Change to desired background color */
+}
+
+
+/* Container for the custom form field */
+.custom-form-field {
+  position: relative;
+  margin: 16px 0;
+  margin-bottom: 30px;
+}
+
+/* Styling for the label */
+.custom-label {
+  position: absolute;
+  top: -20%;
+  left: 40%;
+  background: white;
+  padding: 0 4px;
+  color: rgb(31, 167, 148);
+  transition: top 0.2s, font-size 0.2s, color 0.2s;
+  font-size: 12px;
+  pointer-events: none; /* Ensure label doesn't interfere with input focus */
+}
+
+/* Styling for the input */
+.custom-input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid rgb(31, 167, 148); 
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  color:gray ;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Input focus styling */
+.custom-input:focus {
+  border-color: rgb(21, 138, 122) !important;
+  border-width: 2px; /* Angular Material primary color */
+}
+
+/* Move the label above the input when focused or contains text */
+.custom-input:focus + .custom-label,
+.custom-input:not(:placeholder-shown) + .custom-label {
+  top: -8px;
+  left: 8px;
+  font-size: 12px;
+  color: #3f51b5; /* Angular Material primary color */
+}
+
+/* Styling for the input when disabled */
+.custom-input:disabled {
+  background-color: white;
+  color: grey;
+  border-color: rgb(31, 167, 148) !important;
+}
+
+/* Ensure the label adjusts for disabled input */
+.custom-input:disabled + .custom-label {
+  color: rgba(0, 0, 0, 0.38);
+}
+
+
+.custom-dialog-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+  height: 500px;
+  overflow: scroll;
+}
+
+.mat-field-assign .label-hint{
+  background-color: transparent;
+  padding-right: 20px;
+}
+
+input::placeholder {
+  color: grey; 
+}
+
+.mat-field-assign{
+   width:150px;
+   padding: 2px;
+   text-align: center;
+}
+
+.table-cell-header{
+   font-weight: bold;
+   font-size: medium;
+}
+
+.table-head-prop{
+   display: flex;
+   justify-content: center;
+   align-items: center;
+}
+
+.column-set {
+  display: flex;
+  justify-content: space-around; 
+  width: 80%;
+}
+
+.right-column {
+  flex: 1; 
+  margin: 0 10px;
+  margin-left: 100px; 
+}
+
+.left-column{
+  flex: 1; 
+  margin: 0 10px;
+}
+
+.spinner-text{
+  padding: 20px;
+}
+
+.spinner-btn{
+  width: 30px;
+  background-color: rgb(31, 167, 148);
+  height: 30px;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+  border-radius: 3px;
+}
+
+.spinner-btn:hover{
+  background-color: rgb(18, 114, 101);
+  transition: 0.2s;
+}
+
+#ok-btn{
+  background-color: rgb(31, 167, 148);
+  color: white;
+  font-size: 12px;
+}
+
+#cancel-btn{
+  background-color: rgb(172, 169, 169);
+  color: white;
+}
+
+.dialog-actions{
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+@media screen and (min-width: 200px) and (max-width: 576px) {
+  
+  .custom-text-field input {
+    border: 1px solid rgb(31, 167, 148); 
+    transition: border-color 0.3s ease;
+    height: 40px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 15px; 
+    width: 200px;
+  }
+  .assigned-rfid-table{
+    height:500px;
+    margin-left:600px;
+    }
+}
+
+
+@media screen and (min-width: 576px) and (max-width: 767px) {
+  
+  .custom-text-field input {
+    border: 1px solid rgb(31, 167, 148); 
+    transition: border-color 0.3s ease;
+    height: 40px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 15px; 
+    width: 200px;
+  }
+  .assigned-rfid-table{
+    height:500px;
+    margin-left:400px;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  .custom-text-field input {
+    border: 1px solid rgb(31, 167, 148); 
+    transition: border-color 0.3s ease;
+    height: 40px;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 15px; 
+    width: 200px;
+  }
+
+  .assigned-rfid-table{
+    height:500px;
+    margin-left:200px;
+    }
+}
+  
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+    .custom-text-field input {
+      border: 1px solid rgb(31, 167, 148); 
+      transition: border-color 0.3s ease;
+      height: 40px;
+      border-radius: 5px;
+      text-align: center;
+      font-size: 15px; 
+      width: 200px;
+    }
+
+    .assigned-rfid-table{
+      height:500px;
+      margin-left:100px;
+      }
+}
+  

@@ -1,0 +1,117 @@
+<div class="container" fxLayout="row" fxLayoutAlign="center none">
+    <div fxFlex="95%">
+        <mat-card class="Mat">
+            <h2 id="table-heading">Style Master</h2>
+            <mat-card-content>    
+                <div class="container"></div>
+                
+                <div class="divider"></div>
+                    
+                    <mat-table mat-table [dataSource]="dataSource" matSort style="width: 100%;" class="table-wrapper">
+                        <!--Edit button-->
+                        <ng-container matColumnDef="editbtn">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-medium">
+                                <button class="select-edit-btn" mat-stroked-button color="primary" style="color: aliceblue; background-color: rgb(150, 148, 148); border: 2px solid rgb(150, 148, 148);" disabled >
+                                    Edit Records
+                                </button>
+                            </th> 
+                            <td mat-cell *matCellDef="let element" class="table-cell-edit-button" >
+                                <!-- <mat-icon class="edit" matTooltip="Edit">edit</mat-icon> -->
+                                <img class="edit" matTooltip="Edit" src="assets/images/pencil.png" height="20" width="15" matSuffix>
+                                
+                            </td>
+                        </ng-container>
+                
+
+                        <!--Style Number-->
+                        <ng-container matColumnDef="cStyleNumber">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Style Number</mat-label>
+                                    <input type="text"  matInput (keyup)="styleNumberFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell">{{element.cStyleNumber}}</td>
+                        </ng-container>
+
+                        
+                        <!--Tracking Number-->
+                        <ng-container matColumnDef="cTrackingNumber">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field  class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Tracking Number</mat-label>
+                                    <input type="text" matInput (keyup)="trackingNumberFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                            </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell">{{element.cTrackingNumber}}</td>
+                        </ng-container>
+                        <!--Oracle Style Number-->
+                        <ng-container matColumnDef="cOracleStyleName">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Oracle Style Number</mat-label>
+                                    <input type="text" matInput (keyup)="oracleStyleNumberFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                            </th>
+                            <td mat-cell *matCellDef="let element"class="table-cell">{{element.cOracleStyleName}}</td>
+                        </ng-container>
+                        <!--Wash Status-->
+                        <ng-container matColumnDef="bWashYes">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Wash Status</mat-label>
+                                    <input type="text" matInput (keyup)="washStatusFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                                </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell">{{element.bWashYes}}</td>
+                        </ng-container>
+                        <!--No of Tags-->
+                        <ng-container matColumnDef="nNoOfTag">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Number of Tags</mat-label>
+                                    <input type="text" matInput (keyup)="noOfTagsFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                                </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell" >{{element.nNoOfTag}}</td>
+                        </ng-container>
+
+                        <!--create date-->
+                        <ng-container matColumnDef="dSCreateDate">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field  class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Create Date</mat-label>
+                                    <input type="text" matInput (keyup)="createDateFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                                </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell" >{{element.dSCreateDate|date}}</td>
+                        </ng-container>
+
+                        <!--Style Status Id-->
+                        <ng-container matColumnDef="cStatus">
+                            <th mat-header-cell *matHeaderCellDef class="Alexandria-bold">
+                                <mat-form-field class="mat-field" appearance="outline">
+                                    <mat-label class="label-hint">Style Status</mat-label>
+                                    <input type="text" matInput (keyup)="styleStatusIdFilter($event)" placeholder="Filter">
+                                    <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+                                </mat-form-field>
+                                </th>
+                            <td mat-cell *matCellDef="let element" class="table-cell">{{element.cStatus}}</td>
+                        </ng-container>
+                        
+                        
+                    
+
+                        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+                        <tr mat-row *matRowDef="let row; columns:columns" (click)="selectRowClick(row)"></tr>
+                    </mat-table>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

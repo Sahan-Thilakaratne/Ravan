@@ -1,0 +1,65 @@
+.emp-rfid-assignment-container{
+    margin-top: 20px;
+    
+    font-size: 50px !important;
+    color: #c97b32;
+
+    
+}
+
+.mat-label{
+    font-size: 20px;
+    color: #3900d4;
+
+}
+
+.mat-card-header{
+    background-color: #0697a1;
+    padding: 10px;
+}
+
+.mat-card-title{
+    color: white;
+    font-size: 20px;
+}
+
+.custom-button {
+    background-color: #0697a1;
+   
+  }
+
+.mat-form-field{
+    font-size: 12px !important;
+}
+
+::ng-deep .custom-autocomplete .mat-autocomplete-panel {
+    width: 200px !important; /* Adjusted width for testing */
+}
+
+.dropdown{
+    width: 150px;
+    align-self: center;
+}
+
+/* .dropdown-container{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+} */
+
+.emp-rfid-assignment-card{
+    display: flex;
+    flex-direction: column;
+    /* align-items: center;
+    justify-content: center; */
+}
+
+/* i want 2nd element in emp-assign-form to be in the center */
+
+
+.emp-assign-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around; /* This will distribute space but affects all children */
+  }

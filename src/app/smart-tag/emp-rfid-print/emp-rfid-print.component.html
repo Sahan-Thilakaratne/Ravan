@@ -1,0 +1,60 @@
+<div fxLayout="column" fxLayoutAlign="center center" class="rfid-print-container">
+    <mat-card class="rfid-print-card">
+      <mat-card-header>
+        <mat-card-title>Employee RFID Print</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="rfidPrintForm" fxLayout="column" fxLayoutGap="10px" class="rfid-print-form">
+          <mat-form-field appearance="fill" fxFlex class="dropdown">
+            <mat-label>EPF Number</mat-label>
+            <input
+              type="text"
+              id="efpNumber"
+              formControlName="efpNumber"
+              matInput
+              [matAutocomplete]="auto"
+            />
+            <button
+              mat-icon-button
+              *ngIf="rfidPrintForm.get('efpNumber')?.value"
+              matSuffix
+              (click)="clearEpfNumber()"
+            >
+              <mat-icon>clear</mat-icon>
+            </button>
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="onOptionSelected($event)"  (closed)="onAutocompleteClosed()">
+              <mat-option *ngFor="let employee of filteredEfpNumbers | async" [value]="employee.nEpf">
+                {{ employee.nEpf }}
+              </mat-option>
+            </mat-autocomplete>
+          </mat-form-field>
+  
+          <mat-form-field appearance="fill" fxFlex>
+            <mat-label>Name</mat-label>
+            <input matInput type="text" id="name" formControlName="name" readonly />
+          </mat-form-field>
+  
+          <mat-form-field appearance="fill" fxFlex>
+            <mat-label>Line</mat-label>
+            <input matInput type="text" id="line" formControlName="line" readonly />
+          </mat-form-field>
+
+          <mat-form-field appearance="fill" fxFlex>
+            <mat-label>RFID</mat-label>
+            <input matInput type="text" id="rfidTag" formControlName="rfidTag" readonly />
+          </mat-form-field>
+  
+       
+  
+          <mat-form-field appearance="fill" fxFlex>
+            <mat-label>Role</mat-label>
+            <input matInput type="text" id="role" formControlName="role" readonly />
+          </mat-form-field>
+  
+          <button mat-raised-button class="custom-button" type="button" [disabled]="!rfidPrintForm.valid" fxFlex (click)="generatePrintDetailsCode()">
+            Print
+          </button>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>

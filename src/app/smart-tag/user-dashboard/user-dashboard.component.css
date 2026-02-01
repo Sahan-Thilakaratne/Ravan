@@ -1,0 +1,85 @@
+.container {
+  margin: 20px;
+}
+
+.mat-card {
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+}
+
+.heading {
+  color: #0697a1;
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+}
+
+.button-field {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.button-field .add-button {
+  background-color: #0697a1;
+  color: #ffffff;
+}
+
+.table-container {
+  margin-top: 20px;
+}
+
+.mat-header-row {
+  background-color: #f5f5f5;
+}
+
+.header-cell {
+  color: #0697a1;
+  font-weight: bold;
+  text-align: left;
+}
+
+.table-cell {
+  text-align: left; /* Horizontal alignment */
+  vertical-align: middle; /* Vertical alignment */
+}
+
+.actions-cell {
+  text-align: center;
+  padding-left: 20px; /* Added padding for spacing between columns */
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+.filter-field {
+  margin-bottom: 10px;
+}
+
+tr:hover {
+  background-color: rgba(6, 151, 161, 0.1);
+}
+
+/* Adding padding to the header cell of the Action column */
+.mat-header-row .mat-header-cell:last-child {
+  padding-right: 20px; /* Space between last column and action column */
+  padding-left: 20px;  /* Ensure space between text and left edge */
+}
+
+/* Adding margin between columns */
+.mat-header-row .mat-header-cell:last-child,
+.mat-row .mat-cell:last-child {
+  padding-right: 20px; /* Space between last column and action column */
+}
+
+.mini-button-user-dash{
+  background-color: #0697a1;
+  color: #ffffff;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+ font-size: small;
+}

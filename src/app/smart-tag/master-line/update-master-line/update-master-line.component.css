@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap');
+mat-card{
+    width:350px;
+    height:auto;
+    justify-content: center;
+}
+.dialog-header{
+    color: black;
+    font-family:'Alexandria','sans-seif';
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.divider {
+    border-bottom: 1px solid #ccc;
+    height: 3px;
+    width: 100%; 
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+.dialog-content {
+    display: block;
+    justify-content: space-around;
+    width: 100%;  
+}
+
+.mat-dialog-actions{
+    flex-direction:row;
+    justify-content:left;
+    padding: 5px;
+    margin: 0px;
+}
+.mat-dialog-actions button{
+    margin-top: 20px;
+    width: 80px;
+    text-align: center;
+    font-size: 10px;
+    height: 30px;
+    border-radius: 5px;
+}
+.update-button{
+    margin-right: 10px;
+    width: 80px;
+    font-size: 10px;
+    color: white;
+    background-color: rgb(31, 167, 148);
+    border: 1px solid rgb(31, 167, 148);
+    cursor: pointer;
+}
+.cancel-button{
+    margin-left: 10px;
+    width: 80px;
+    font-size: 10px;
+    background-color: rgb(150, 148, 148);
+    border: 1px solid rgb(150, 148, 148);
+    color: aliceblue;
+    cursor: pointer;
+}
+
+/* small devices */
+@media screen and (min-width: 0px) and (max-width: 767px) {
+
+    .custom-form-field input, .custom-form-field mat-select{
+        border: 1px solid rgb(31, 167, 148); 
+        transition: border-color 0.3s ease;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 10px; 
+        width: 300px;
+        text-align: center;
+        color:black;
+        outline: none;
+    }
+}
+/* medium devices */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+    .custom-form-field input, .custom-form-field mat-select {
+        border: 1px solid rgb(31, 167, 148); 
+        transition: border-color 0.3s ease;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 10px; 
+        width: 300px;
+        text-align: center;
+        color:black ;
+        outline: none;
+     
+    }
+}
+
+/* large devices */
+@media screen and (min-width: 992px) and (max-width: 2000px) {
+    .custom-form-field input, .custom-form-field mat-select {
+        border: 1px solid rgb(31, 167, 148); 
+        transition: border-color 0.3s ease;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 10px; 
+        width: 300px;
+        text-align: center;
+        color:black ;
+        outline: none;
+     
+    }
+}
+
+/* new css */
+
+.custom-form-field {
+    position: relative;
+    margin: 16px 0;
+    margin-bottom: 20px;
+  }
+  
+.custom-label {
+    position:absolute;
+    top: -20%;
+    left: 40%;
+    background: rgb(254, 254, 254);
+    padding: 0 4px;
+    color: rgb(31, 167, 148);
+    transition: top 0.2s, font-size 0.2s, color 0.2s;
+    font-size: 10px;
+    pointer-events: none;
+  }
+  
+.custom-input {
+    width: 60%;
+    padding: 10px;
+    border: 1px solid rgb(31, 167, 148); 
+    border-radius: 4px;
+    font-size: 10px;
+    text-align: center;
+    color:rgb(0, 0, 0) ;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+.custom-input:focus {
+    border-color: rgb(31, 167, 148); 
+}
+
+.custom-input:focus + .custom-label,
+.custom-input:not(:placeholder-shown) + .custom-label {
+    top: -8px;
+    left: 35%;
+    font-size: 10px;
+    color: rgb(31, 167, 148);
+}
+
+.custom-input:disabled {
+    background-color: white;
+    color:gray;
+    border-color: rgb(31, 167, 148);
+}
+
+.custom-input:disabled + .custom-label {
+    color: rgba(0, 0, 0, 0.38);
+}
+
+.sms-label {
+    position:absolute;
+    top: -5%;
+    left: 25%;
+    background: rgb(254, 254, 254);
+    padding: 0 4px;
+    color: rgb(31, 167, 148);
+    transition: top 0.2s, font-size 0.2s, color 0.2s;
+    font-size: 10px;
+    pointer-events: none;
+  }
+
+.sms-area{
+    height: 150px;
+    width: 215px;
+    padding: 16px;
+    border: 1px solid rgb(31, 167, 148); 
+    border-radius: 4px;
+    font-size: 10px;
+    text-align: center;
+    color:rgb(0, 0, 0) ;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.addbtn{
+    display: inline;
+    margin-left: 10px;
+    width: 50px;
+    font-size: 10px;
+    color: white;
+    background-color: rgb(31, 167, 148);
+    border: 1px solid rgb(31, 167, 148);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.number-input{
+    margin-top: 5px;
+    width: 50%;
+    padding: 3px;
+    border: 1px solid rgb(31, 167, 148); 
+    border-radius: 4px;
+    font-size: 10px;
+    text-align: left;
+    color:rgb(0, 0, 0) ;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cut-btn{
+    color: red;
+    background-color:white;
+    border-radius: 3px;
+    border: 1px solid red;
+    
+}
+
+::ng-deep .mat-select-placeholder {
+    color:rgb(0, 0, 0);
+}
+::ng-deep .mat-select-value .mat-select-value-text.mat-select-value-text{
+    color:black;
+}
+
+::ng-deep .mat-option{
+    color: rgb(31, 167, 148);
+    
+}
+input, select{
+    border-radius: 5px; 
+    border-color:rgb(31, 167, 148) !important;
+  }

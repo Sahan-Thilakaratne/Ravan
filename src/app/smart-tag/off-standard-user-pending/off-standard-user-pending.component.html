@@ -1,0 +1,91 @@
+<app-main-loading [visible]="isLoaded"></app-main-loading>
+<div>
+    <button
+      class="fixed-button"
+      [ngClass]="{ fixed: isScrolled }"
+      (click)="backToRequests()"
+    >
+     Go To Requests
+    </button>
+  </div>
+  <div>
+    <button
+      class="transfer-btn"
+      *ngIf="isLeader"
+      [ngClass]="{ fixed: isScrolled }"
+      (click)="navigateToTransferPage()"
+    >
+      Transfer Jobs
+    </button>
+  </div>
+  <div *ngIf="items.length === 0 && !isLoaded" class="no-items-message">
+    No pending requests to display
+  </div>
+  <div class="request-list">
+    <div
+      *ngFor="let item of items"
+      class="request-item"
+      [ngClass]="{ 'started-item-color': null !== item.JobStart }"
+      [ngStyle]="
+        item.confimationStatus? { 'background-color': '#FFDE95', color: 'black' } :
+          item.JobStart !==null?
+          item.cOffstandardGroup === 'OT'? 
+          { 'background-color': 'rgb(21, 138, 122)', color: 'white' }:{ 'background-color': '#FFDE95', color: 'black' }
+          :{}
+      "
+    >
+      
+      <div class="item-info">
+        <!-- <div
+        class="item-number"
+        [ngClass]="{ 'item-number-stopped': null === item.JobStart }"
+        [ngStyle]="
+          item.confimationStatus
+            ? { 'background-color': 'white', color: 'black' }
+            : {}
+        "
+      >
+        {{ item.TransID }}
+      </div> -->
+        <div class="item-description">
+          Description : <b>{{ item.cOffStandardDescription }}</b>
+        </div>
+        <div class="item-description">
+          User Name : <b>{{ item.FistName }} {{ item.LastName }}</b>
+        </div>
+        <div class="item-description">
+          Job Assign To : <b>{{ item.JobResponsible }}</b>
+        </div>
+        <div class="item-description">
+          Job Requested On : <b>{{ item.JobRequestOn }}</b>
+        </div>
+        <div *ngIf="item.JobStart" class="item-description">
+          Job Started On : <b>{{ item.JobStart }}</b>
+        </div>
+        <div *ngIf="item.hoursSinceStart" class="item-description">
+          Time Spent : <b>{{ item.hoursSinceStart }}</b>
+        </div>
+      </div>
+      <div class="item-actions">
+        <button
+          (click)="confirmProcess(item)"
+          *ngIf="item.JobStart"
+          class="stopped-btn-color"
+          [ngClass]="{ 'cancel-btn': item.confimationStatus }"
+        >
+          {{ item.stopButtonDesc }}
+          <mat-icon *ngIf="!item.confimationStatus">check_circle</mat-icon>
+          <mat-icon *ngIf="item.confimationStatus">close</mat-icon>
+        </button>
+        <button
+          (click)="toggleItemStatus(item)"
+          id="confirm"
+          *ngIf="item.confimationStatus"
+        >
+          Confirm
+          <mat-icon>check</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+  

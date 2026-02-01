@@ -1,0 +1,66 @@
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+}
+
+#rfid-number {
+  background: transparent;
+  border: none;
+  caret-color: transparent;
+  width: 100px;
+  font-size: 14px;
+  cursor: default;
+  color: white;
+  outline: none;
+}
+
+.rfid-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    border: 2px solid  var(--background-color) !important;
+    border-radius: 5%; /* Make it round */
+    padding: 20px;
+  }
+  
+  .icon {
+    color: grey; /* Adjust icon color */
+  }
+  
+  .text {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 18px;
+  }
+
+  .epf-container {
+    position: relative;
+    width: 300px;
+    margin: 50px 20px 0px 0px;
+  }
+  
+  .epf-label {
+    position: absolute;
+    top: -10px; 
+    left: 50%; 
+    transform: translateX(-50%);
+    padding: 0 10px;
+    background-color: #F7F7F7;
+    font-size: 12px;
+    color: grey;
+  }
+  
+  .epf-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid grey !important;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+  }

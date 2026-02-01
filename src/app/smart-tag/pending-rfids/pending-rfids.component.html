@@ -1,0 +1,286 @@
+<app-main-loading [visible]="isLoaded"></app-main-loading>
+<div class="container" fxLayout="row" fxLayoutAlign="center none" *ngIf="!isLoaded">
+  <div fxFlex="95%" #inputContainer>
+    <mat-card class="Mat">
+      <h2 id="table-heading">Pending RFIDS</h2>
+      <br />
+
+      <mat-card-content>
+        <div class="container">
+          <div class="button-find-textfield">
+            <div id="scan-button-holder">
+              <button
+                mat-stroked-button
+                class="scan-button"
+                color="primary"
+                (click)="openDialogBox()"
+              >
+              <img src="assets/images/wi-fi.png" height="20" width="20" matSuffix>
+              </button>
+              <p class="scan-button-text">Scan</p>
+            </div>
+            <mat-slide-toggle
+              id="toggle-check"
+              (change)="onToggleChange($event)"
+              [(ngModel)]="toggleStatus"
+            >
+              <h5 class="bundle-no">
+                {{ toggleStatus ? "By Lost Bundle" : "By Layer" }}
+              </h5>
+            </mat-slide-toggle>
+
+            <div class="toggle-container">
+              <mat-form-field class="filter-bundle-number" appearance="outline">
+                <mat-label class="find-label-hint">Bundle Number</mat-label>
+                <input
+                  id="filter-bundle-id"
+                  type="text"
+                  matInput
+                  placeholder="Enter Bundle Number"
+                  [(ngModel)]="searchedBundleNumber"
+                  (input)="getPendingBundles()"
+                  disabled="{{ !toggleStatus }}"
+                />
+                <img src="assets/images/search.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </div>
+            <mat-form-field class="find-text-field" appearance="outline">
+              <mat-label class="find-label-hint">Search</mat-label>
+              <input
+                type="text"
+                matInput
+                placeholder="Find"
+                (input)="applyFind($event)"
+              />
+              <img src="assets/images/search.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+            </mat-form-field>
+
+            <div class="custom-text-field">
+              <h5 class="bundle-no">No of Bundles : {{ bundleCount }}</h5>
+            </div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <!-- Display Angular Material Table -->
+        <mat-table
+          mat-table
+          [dataSource]="dataSource"
+          matSort
+          style="width: 100%"
+          class="table-wrapper"
+        >
+          <!-- Display Scan button and find text-field -->
+          <!-- Cut Number -->
+          <ng-container matColumnDef="Cut Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field mat-field-extended" appearance="outline">
+                <mat-label class="label-hint">Cut No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cCutNo"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cCutNo }}
+            </td>
+          </ng-container>
+
+          <!-- Color -->
+          <ng-container matColumnDef="Color">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Color</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  [(ngModel)]="filterValues.cBColor"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cBColor }}
+            </td>
+          </ng-container>
+
+          <!-- Bundle Number -->
+          <ng-container matColumnDef="Bundle Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Bundle Number</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.nBgbundle_nbr"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.nBgbundle_nbr }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Year -->
+          <ng-container matColumnDef="Cut Year">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field mat-field-extended" appearance="outline">
+                <mat-label class="label-hint">Cut Year</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.CutYear"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.CutYear }}
+            </td>
+          </ng-container>
+
+          <!-- Lay Number -->
+          <ng-container matColumnDef="Lay Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Lay No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cLayNo"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cLayNo }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Date -->
+          <ng-container matColumnDef="Cut Date">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Cut Date</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.CutDate"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.CutDate }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Fty -->
+          <ng-container matColumnDef="Cut Fty">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field mat-field-extended" appearance="outline">
+                <mat-label class="label-hint">Cut Factory</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.CutFactory"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.CutFactory }}
+            </td>
+          </ng-container>
+
+          <!-- Style -->
+          <ng-container matColumnDef="Style">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Style</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cStyleNumber"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cStyleNumber }}
+            </td>
+          </ng-container>
+
+          <!-- Quantity -->
+          <ng-container matColumnDef="Quantity">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field mat-field-extended" appearance="outline">
+                <mat-label class="label-hint">QTY</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.nBQty"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.nBQty }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="Size">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field mat-field-extended" appearance="outline">
+                <mat-label class="label-hint">Size</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cBSize"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cBSize }}
+            </td>
+          </ng-container>
+
+          <!-- Table rows are defined here -->
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            [ngClass]="{
+              'mat-row-selected': selectedRowIndex === row.nBgbundle_nbr
+            }"
+            (click)="selectRFIDOnCLick(row)"
+            
+          ></tr>
+        </mat-table>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

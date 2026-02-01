@@ -1,0 +1,43 @@
+<app-main-loading [visible]="isLoaded"></app-main-loading>
+<div
+  class="grid-container"
+  [ngStyle]="isItemSelected ? { 'margin-bottom': '100px' } : {}"
+>
+  <div class="request-option-list">
+    <div class="item-actions" *ngFor="let button of buttonItems">
+      <button
+        *ngIf="button.nOffStandardID !== 0"
+        [ngStyle]="
+          button.nOffStandardID === selectedItem.nOffStandardID
+            ? { 'background-color': '#373A40', color: 'white' }
+            : {}
+        "
+        (click)="clickedRequestOption(button)"
+      >
+        {{ button.nOffStandardID }}
+      </button>
+      <button
+        id="transfer-btn"
+        *ngIf="button.nOffStandardID === 0"
+        (click)="navigateToPendingPage()"
+      >
+        {{ button.cOffStandardDescription }}
+      </button>
+    </div>
+  </div>
+  <div
+    class="selected-item"
+    *ngIf="selectedItem.cOffStandardDescription"
+    style="color: white"
+  >
+    <b>Selected Off Standard : {{ selectedItem.cOffStandardDescription }}</b>
+    <b>{{ selectedItem.cOffStandardSinhala }}</b>
+    <b>{{ selectedItem.cOffStandardTamil }}</b>
+  </div>
+  <div class="proceed-actions">
+    <button class="cancel-btn" (click)="cancel()" [ngClass]="{ clicked: true }">
+      {{ cancelButtonDescription }}
+    </button>
+    <button class="proceed-btn" (click)="proceed()">Proceed</button>
+  </div>
+</div>

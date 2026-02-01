@@ -1,0 +1,13 @@
+<div class="container">
+    <button class="clear-btn" (click)="onCancel()">Clear EPF number</button>
+    <div class="number-pad">
+        <button *ngFor="let number of numbers" (click)="onNumberClick(number)" 
+         [ngClass]="{'clicked': clickedButton === number.toString()}">
+            {{ number }}
+          </button>
+          <!-- Add the "0" button separately -->
+          <button class="zero-button" (click)="onNumberClick(0)" [ngClass]="{'clicked': clickedButton === '0'}">0</button>
+          <button (click)="onSubmit()" class="submit-btn">Submit</button>
+        <button (click)="delete()" class="delete-btn" >Delete</button>
+    </div>
+  </div>

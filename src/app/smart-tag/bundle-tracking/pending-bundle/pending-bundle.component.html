@@ -1,0 +1,134 @@
+<mat-card>
+    <mat-card-content>
+      <div class="row">
+        <mat-form-field class="width">
+          <input matInput placeholder="Style Number" aria-label="StyleNumber" [matAutocomplete]="auto"
+            [formControl]="pendingStyleCtrl" required />
+          <mat-autocomplete #auto="matAutocomplete">
+            <mat-option *ngFor="let pendingstyleNumber of filteredPendingStyle$ | async" [value]="pendingstyleNumber.cStyleNumber">
+              <span>{{ pendingstyleNumber.cStyleNumber }}</span>
+            </mat-option>
+          </mat-autocomplete>
+        </mat-form-field>
+        <button mat-flat-button class="generate-button" (click)="loadPendingData()" id="btnLoadPending">Load</button>
+      </div>
+      <mat-table mat-table [dataSource]="dataSourcePending" matSort style="width: 100%;" class="table-wrapper"
+        id="tblbuddleTracking">
+
+        <!-- Style Number -->
+        <ng-container matColumnDef="Style">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Style Number</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterStyleNumber($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cStyleNumber }}</td>
+        </ng-container>
+
+        <!-- Section Name -->
+        <ng-container matColumnDef="Section">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Section Name</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterSectionName($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.CurrentLine }}</td>
+        </ng-container>
+
+        <!-- Operation -->
+        <ng-container matColumnDef="Operation">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Operation</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterOperation($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.CurrentJob }}</td>
+        </ng-container>
+
+        <!-- Bundle Number -->
+        <ng-container matColumnDef="Bundle">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Bundle Number</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterBundleName($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nBgbundle_nbr }}</td>
+        </ng-container>
+
+        <!-- Cut Number -->
+        <ng-container matColumnDef="Cut No">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Cut Number</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterCutNumber($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cCutNo }}</td>
+        </ng-container>
+
+        <!-- Lay Number -->
+        <ng-container matColumnDef="Lay No">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Lay Number</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterLayNumber($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cLayNo }}</td>
+        </ng-container>
+
+        <!-- Color -->
+        <ng-container matColumnDef="Color">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Color</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterColor($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBColor }}</td>
+        </ng-container>
+
+        <!-- Shade -->
+        <ng-container matColumnDef="Shade">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Shade</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterShade($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.cBShade }}</td>
+        </ng-container>
+
+        <!-- Qty -->
+        <ng-container matColumnDef="Qty">
+          <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+            <mat-form-field class="mat-field" appearance="outline">
+              <mat-label class="label-hint">Qty</mat-label>
+              <input type="text" matInput placeholder="Filter" (keyup)="filterQty($event)">
+              <mat-icon matSuffix>filter_alt</mat-icon>
+            </mat-form-field>
+          </th>
+          <td class="table-cell" mat-cell *matCellDef="let element">{{ element.nBQty }}</td>
+        </ng-container>
+
+       
+
+
+        <!-- Table rows are defined here -->
+        <tr mat-header-row *matHeaderRowDef="displayedPendingColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedPendingColumns;"></tr>
+      </mat-table>
+    </mat-card-content>
+  </mat-card>

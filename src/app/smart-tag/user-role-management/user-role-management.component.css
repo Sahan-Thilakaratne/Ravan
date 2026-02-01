@@ -1,0 +1,40 @@
+.mat-tab-label {
+  color: #0697a1;
+}
+
+.tab-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+ 
+}
+
+.full-width-tab-group {
+  width: 100%;
+}
+
+.tab-container {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.centered-tabs {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.first-tab {
+  width: 100%;
+  background-color: #a10666;
+}
+
+.second-tab{
+  width: 100%;
+  background-color: #a10666;
+}
+
+:host ::ng-deep .custom-tab-group .mat-ink-bar {
+  background-color: #0697A1; /* Replace with your desired color */
+}

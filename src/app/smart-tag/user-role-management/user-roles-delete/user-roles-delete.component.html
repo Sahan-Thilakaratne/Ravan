@@ -1,0 +1,9 @@
+<div class="user-role-delete-conatiner">
+<h1 mat-dialog-title>Confirm Delete</h1>
+<div mat-dialog-content>
+    <p [style.white-space]="'pre-line'" class="delete-role-user-p">{{ data.message }}</p></div>
+<div mat-dialog-actions>
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-button color="warn" (click)="onDelete()">Delete</button>
+</div>
+</div>

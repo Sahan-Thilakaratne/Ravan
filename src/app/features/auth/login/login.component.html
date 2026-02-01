@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+</head>
+<body style="background-color: white;">
+    <img class="img-fluid" src="assets/images/smarttag.png" width="100%" style="height: 40% !important;">
+    <br><br><br>
+    <div class="container login-container" fxLayout="row" fxLayoutAlign="center center">
+        <div fxFlex="30%" fxFlex.sm="50%" fxFlex.xs="90%">
+            <mat-card >
+                <!-- <mat-card-title> -->
+                    <div style="text-align: right;">    
+                        <!-- <button mat-raised-button id="show"  color="default" (click)="showHideKeyboard()">Keyboard</button> -->
+                        <a type="button" (click)="showHideKeyboard()" style="color: blue; text-align: right;"><img src="assets/images/keyboard.png" height="50px" width="50px"></a>
+                    </div> 
+                <!-- </mat-card-title> -->
+                 
+                <mat-card-content> 
+                    <br>
+                    <mat-form-field class="full-width">
+                        <input id="hkey" matInput placeholder="Hardware Key" autocomplete="hkey" type="hkey" [(ngModel)]="inputs.hkey" 
+                        (change)="onInputChange($event)" (focus)="onInputFocus($event)" #hkeyInput
+                        (keydown.enter)="triggerLogin()" autofocus>
+                    </mat-form-field>
+                    <mat-form-field class="full-width">
+                        <input id="email" (keydown.enter)="password.focus()"
+                        matInput placeholder="Email or ID" autocomplete="email" type = "email" [(ngModel)]="inputs.email"
+                        (change)="onInputChange($event)" (focus)="onInputFocus($event)">
+                    </mat-form-field>
+
+                    <mat-form-field class="full-width">
+                        <input #password  id="password" matInput placeholder="Password" [type]="hide ? 'password' : 'text'"  autocomplete="current-password" type="password"
+                        [(ngModel)]="inputs.password" (keydown.enter)="log.focus()"
+                        (change)="onInputChange($event)" (focus)="onInputFocus($event)">
+                        <button 
+                        mat-icon-button 
+                        matSuffix 
+                        (click)="togglePasswordVisibility()" 
+                        aria-label="Toggle password visibility">
+                        <mat-icon class="eye-icon">{{ hide ? 'visibility_off' : 'visibility' }}</mat-icon>
+                      </button>
+                    </mat-form-field>
+
+
+                    <div class="full-width">
+                        <mat-slide-toggle id="remember-Me" [(ngModel)]="rememberMe" color="primary" class="green-toggle"><p>Remember my email and password</p></mat-slide-toggle>
+                    </div>
+                </mat-card-content>
+                <mat-card-actions class="login-actions">
+                    <form [formGroup]="loginForm">
+                    <button #loginButton #log mat-raised-button id="login" type="submit" (click)="onButtonClick()">Login</button>
+               
+
+                    <button mat-button class="resetPasswords" type="button">Reset Password</button>  </form>
+                </mat-card-actions>
+          
+            </mat-card>
+        
+            <mat-progress-bar *ngIf="loading" mode="indeterminate"></mat-progress-bar>
+            <div [ngClass]="showKeyboard ? 'hide-keyboard' : ''"> 
+            <div  class="simple-keyboard"></div></div>
+        </div>
+    </div>
+    
+
+</body>
+</html>

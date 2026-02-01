@@ -1,0 +1,114 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@100..900&display=swap');
+
+option{font-family: Alexandria;}
+
+#login{
+  background-color: #0697A1;
+  color:white;
+}
+
+/* Add this to your styles.css or the component's CSS file */
+.green-toggle.mat-slide-toggle.mat-primary .mat-slide-toggle-bar {
+  background-color: rgb(208, 208, 208); /* Ash color when deactivated */
+}
+
+.green-toggle.mat-slide-toggle.mat-primary .mat-slide-toggle-thumb {
+  background-color: #0697A1; /* Ash color when deactivated */
+}
+
+.green-toggle.mat-slide-toggle.mat-primary.mat-checked .mat-slide-toggle-bar {
+  background-color: #0697A1; /* Green color when activated */
+}
+
+.green-toggle.mat-slide-toggle.mat-primary.mat-checked .mat-slide-toggle-thumb {
+  background-color: #0697A1; /* Green color when activated */
+}
+
+p{
+  font-family: "Alexandria", sans-serif !important;
+  font-size: 13px;
+  padding-top: 10px;
+}
+
+body {
+
+    background-size: 80% auto; 
+    background-repeat: no-repeat; 
+    background-position: center; 
+}
+
+.login-container {
+ 
+  border-radius: 10px; 
+ 
+}
+
+input, select{
+  border-radius: 5px; 
+  border-color: #0E6293 !important;
+}
+
+.log{align-items: center;
+font-size: 15px;
+}
+
+.login-button {
+  padding: 10px 20px;
+  background-color: #208FFF; /* Blue background color */
+  color: white; /* White text color */
+  border: none; /* Remove border */
+  border-radius: 5px; /* Rounded corners */
+  cursor: pointer; /* Cursor on hover */
+}
+
+/* Hover effect */
+.login-button:hover {
+  background-color: #208FFF; /* Darker blue color */
+}
+
+.remember-me {
+  margin-bottom: 10px; /* Add spacing below the checkbox */
+  
+}
+
+form {
+ 
+  /* border: 1px solid #0E6293;  */
+  /* padding: 200px;  */
+  border-radius: 10px; /* Add border radius for rounded corners */
+  
+}
+
+
+div.login-container{
+  height: 280px;
+  background-color: white;
+}
+
+
+
+.con{
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  height: 100vh; /* Set container height to full viewport height */
+}
+
+form{
+  box-shadow: 0px 0px 20000px rgba(0, 0, 0, 0.1);  
+}
+
+.simple-keyboard {
+  max-width: 850px;
+}
+
+.hide-keyboard {
+  overflow: hidden;
+  height: 0;
+}
+.eye-icon {
+  color: #0697A1;
+}
+

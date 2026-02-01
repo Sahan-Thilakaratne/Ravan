@@ -1,0 +1,73 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+  }
+  
+  .number-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-gap: 10px;
+  }
+  
+  .number-pad button {
+    width: 100px;
+    height: 50px;
+    font-size: 24px;
+    border-radius: 5px;
+    border: none;
+  }
+  
+  .actions {
+    margin-top: 20px;
+  }
+
+  .zero-button {
+    grid-column: 2;
+    grid-row: 4;
+  }
+
+
+
+  .submit-btn{
+    grid-column: 3;
+    grid-row: 4;
+    font-size: 15px !important;
+    background-color:rgb(31, 167, 148);
+    color: white;
+  }
+
+  .delete-btn{
+    grid-column: 1;
+    grid-row: 4;
+    font-size: 15px !important;
+    background-color:#373A40;
+    color: white;
+  }
+
+  .clear-btn{
+ 
+    font-size: 15px !important;
+    background-color:#373A40;
+    color: white;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    width: 320px;
+    border: none;
+    padding:20px;
+  }
+
+  .clicked {
+    background-color: rgb(21, 138, 122);
+    color:white; /* Change this to your desired color */
+  }
+
+  .delete-btn{
+    grid-column: 1;
+    grid-row: 4;
+    font-size: 15px !important;
+    background-color:#373A40;
+    color: white;
+  }
+  

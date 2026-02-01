@@ -1,0 +1,221 @@
+<div class="big-screen-container">
+  <mat-card class="logo-card">
+    <div class="headerRow">
+      <img  class="logo-img" src="/assets/images/logo.svg">
+      <div class="date">{{dateFormat}}</div><br/>
+      <div class="time">{{currentTime}}</div>
+    </div>
+  </mat-card>
+  <mat-card class="header-card">
+    <div class="firstrow">
+      <span>Line # <span class="highlight">
+        <input class="inputLineNumber" style="margin-top: 10px;"
+    id="lineNumber"
+    type="text"
+    [(ngModel)]="lineNumber"
+    placeholder=""
+    (change)="updateLineNumber()"
+  />
+        <!-- <input class="inputLine" type="text" [(ngModel)]="inputLine" placeholder={{inputLine}} (keydown.enter)="processValue()"> -->
+        <!-- {{lineNumber}} -->
+      </span>
+      
+      <!-- <mat-select class="custom-input" style="color:  rgb(31, 167, 148); background-color: white;" >
+        <mat-option *ngFor="let line of lines">{{line}}</mat-option>
+      </mat-select> -->
+        <!-- <span style="display: inline;">
+          <option *ngFor="let line of lines" [value]="line">{{line}}</option>
+        </span>   -->
+        |
+      </span>
+      <span>Style # <span class="highlight">{{ styleNumber }}</span> | </span>
+      <span>{{ hour + getOrdinal(hour)}} Hour</span>
+
+      <div class="setting">
+        <div class="label">Planning<span class="gap">_</span>Hours<span class="gap">_</span> <span style="color: #fff901;">{{planningHrs}}</span>
+          <!-- <img src="/assets/images/setting.png" height="50" width="50" matSuffix>  -->
+        </div>
+        <!-- <mat-select class="theme-selector" (selectionChange)="changeTheme($event)"> 
+          <mat-option value="theme-green">Theme Green</mat-option>
+          <mat-option value="theme-gray">Theme Gray</mat-option>
+          <mat-option value="theme-blue">Theme Blue</mat-option>
+          <mat-option value="theme-purple">Theme Purple</mat-option>
+        </mat-select> -->
+      </div>
+    </div>
+  </mat-card>
+
+  <!-- <div class="content-cards">
+    <mat-card class="current-output-card">
+      <h2>Current Hour Output</h2>
+      <p class="curentOutput">Target: <span class="target">{{currentHourTarget }}</span></p>
+      <p class="curentOutput">Actual: <span class="actual" [ngClass]="{'heartbeat':showHeartbeat}">{{ currentHourActual }}</span></p>
+      <p class="curentOutput">Total Downtime: <span class="target"> {{totalDowntime }}</span></p>
+    </mat-card>
+
+    <mat-card class="run-rate-card">
+      <h2>Required Run Rate</h2>
+      <p class="runRate">Average/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="runratehr">{{ averagePerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p>
+      <p class="runRate">Required/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="reqRunratehr" [style.color]="requiredPerHour > 200 ? '#c7241f' : 'yellow'">{{ requiredPerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p>
+      <p class="runRate">Variance/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="runratehr">{{ requiredPerHour-averagePerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p>
+    </mat-card>
+
+    <mat-card class="incentive-card">
+      <h2>Incentive Earned</h2>
+      <p class="inc">Last Day: <span style="color: #ffffff;"><span style="font-size: 70px;color: #fff;">LKR</span><span style="font-size: 140px;">{{ lastDayIncentiveFloat(lastDayIncentiveF) }}</span></span></p>
+      <p class="inc">Total: <span style="color: #fff901;"><span style="font-size: 70px;color: #fff;">LKR</span><span style="font-size: 220px;font-weight: bold;padding-left: 50px;" [ngClass]="{'heartbeat': showHeartbeat}">{{ totalIncentiveFloat(totalIncentiveF) }}</span></span></p>
+    </mat-card> 
+  </div> -->
+
+  <mat-card class="header-card2">
+    <div class="rowlines">
+      <!-- <h2 style="color: rgb(0, 0, 0); font-weight: bold;">Today Pcs Output</h2> -->
+      <p class="hourlyTarget" style="color: #0c271d;">Hourly Target: <span style="color:#d00000bf ;font-weight: bolder;font-size: 150px;">{{currentHourTarget}}</span></p>
+      <h2 class="todayOutput" style="color: #000;">Output in Pcs</h2>
+      <div class="today-output-grid">
+        <div class="summary">
+          <p class="hourly">Hours 
+            <!-- <span>{{ currentHourTarget }}</span> -->
+          </p>
+          <p class="hourly">Quantity
+            <!-- <span>{{ currentHourTarget*hrs }}</span> -->
+          </p>
+          <!-- <div class="variance">
+            <p>Variance: </p>
+          </div> -->
+        </div>
+        
+        
+
+        <mat-card class="hour-box" *ngFor="let h of [].constructor(11); let i = index">
+          <p class="hour">
+            <!-- Hour -->
+            <span class="numbersize">{{ i + 1 }}</span> 
+            <span class="ordinalsize">{{getOrdinal(i+1)}}</span>
+          </p>
+          <p class="qty" style="font-size: 150px;font-weight: bold;color: #000 !important;" [ngClass]="{'blue-background': getOutput(i + 1) === 0, 'red-background': getOutput(i + 1) !== 0}"
+          [style.color]="getOutput(i + 1) < currentHourTarget ? '#FF0000' : (getOutput(i + 1) > currentHourTarget ? '#2BFF00' : '#FFFF33')">
+            {{ getOutput(i + 1) }}
+          </p>
+          
+          <!-- <p class="offStandardhours" style="font-size: 150px; font-weight: bold;">{{ getOffStandard(i + 1) }}</p> -->
+         
+        </mat-card>
+
+        <!-- <div class="target-box">
+          <p class="totalTarget">{{totalTargetQty}}</p>
+          <p class="totalProduction">{{totalActualQty}}</p>
+          <p class="variance" style="font-size: 80px;">Variance: <span style="color: red; font: optional;80px">{{totalTargetQty-totalActualQty}}</span></p>
+        </div> -->
+
+        <div class="target-box">
+          <!-- <h2 style="color: rgb(0, 0, 0); font-weight: bold;">Today Pcs Output</h2> -->
+          <p class="totalProduction"><span>{{totalTargetQty}}</span></p>
+          <p class="totalProduction" style="margin-top: 30px;">
+            <span style="color: white;">
+              {{totalActualQty}}
+            </span>
+          </p>
+          <div class="vari">
+            <p class="variance">Variance:</p>
+            <p class="variance-val" style="font-weight: bold;">{{totalActualQty-totalTargetQty}}</p>
+          </div>  
+          
+          <!-- <p class="totalProduction"><span>{{totalTargetQty}}</span></p> -->
+          <!-- <p class="variance" style="font-size: 80px;">Variance: <span style="color: red; font: 80px">{{totalTargetQty-totalActualQty}}</span></p> -->
+        </div>
+        
+      </div>
+      <!-- <div class="summary">
+        <p>Hourly Target: <span>{{ currentHourTarget }}</span> | Day Plan Target: <span>{{ dayPlanTarget }}</span></p>
+       
+      </div> -->
+    </div>
+  </mat-card>
+
+  <!-- <mat-card class="output-cards">
+      <h2>Today Pcs Output</h2>
+      <div class="today-output-grid">
+        <mat-card class="hour-box">
+          <p class="hour">{{hour}}</p>
+          <p class="qty">{{quantity}}</p>
+        </mat-card>
+        <div class="hour-box">
+          <div class="hour"></div>
+        </div> 
+      </div>
+      <div class="today-output-grid">
+        <mat-card class="hour-box" *ngFor="let h of [].constructor(hrs); let i = index">
+          <p class="hour">Hour <br><span class="numbersize">{{ i + 1 }}</span> <span class="ordinalsize">{{getOrdinal(i+1)}}</span></p>
+          <p class="qty">{{ quantity }}</p>
+          
+         
+        </mat-card>
+        <div class="target-box">
+          <p class="totalTarget">{{totalTargetQty}}</p>
+          <p class="totalProduction">{{totalActualQty}}</p>
+        </div>
+        
+      </div>
+      <div class="summary">
+        <p>Hourly Target: <span>{{ currentHourTarget }}</span> | Day Plan Target: <span>{{ dayPlanTarget }}</span></p>
+        <p>Variance: <span>{{ data.variance }}</span></p>
+      </div>
+    </mat-card> -->
+
+  <div class="footer-cards">
+    <!-- <mat-card class="wip">
+      <h2>WIP</h2>
+      <p><span class="wip" *ngIf="wip" >{{ wip |json}}</span> <span style="color: white;">Pcs</span></p>
+    </mat-card> -->
+
+    <mat-card class="run-rate-card">
+      <h2>Required Run Rate</h2>
+      <p class="runRate">Average/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="runratehr">{{ averagePerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p>
+      <p class="runRate">Required/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="reqRunratehr" [style.color]="requiredPerHour > 200 ? '#c7241f' : 'yellow'">{{ requiredPerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p>
+      <!-- <p class="runRate">Variance/<span class="hr" style="font-size: 70px;color: #fff;">Hr:</span> <span class="runratehr">{{ requiredPerHour-averagePerHour }}</span> <span style="font-size: 70px;color: #fff;"> Pcs</span></p> -->
+    </mat-card>
+
+    <mat-card class="offStandard">
+      <h2>Off Standard</h2>
+      <div class="machine">
+        <img src="assets/images/sw.png" [ngClass]="{ 'rotate': showRotate }" alt="mb "  style="width: 250px; height: 300px; margin-right: 10px;">
+        <span class="machinebreakdown" [ngClass]="{'heartbeat': showHeartbeat}">{{ breakdown }}</span>
+      </div>
+      <p class="curentOutput">Downtime: <span class="target"> {{totalDowntime }} min</span></p>
+      
+
+      <!-- <div class="allOffStandard" >
+        <span>{{RunningOffStandard}} </span>
+        <span style="color: white;"> / </span>
+        <span style="color: #fff901;">{{ ApprovedOffStandard }}</span>
+      </div> -->
+      
+    </mat-card>
+
+    <mat-card class="manPower">
+      <h2>Man Power</h2>
+      <div class="manPower-sub">
+        <span>{{ actual_emp }}</span>
+        <span style="color: white;"> / </span> 
+        <span style="color:#c7241f ;">{{absent_emp}}</span>
+      </div>
+      <p class="reqEmp">Required : <span>{{ nEmp_Required }}</span></p>
+      <p class="transEmp">Transfer : <span>{{ nEmp_Transfer }}</span></p>
+    </mat-card>
+
+    <!-- <mat-card class="efficiency">
+      <h2>Efficiency</h2>
+      <p class="eff">Plan Eff%: <span class="effValue">{{ planEfficiency }}%</span></p>
+      <p class="eff">Actual Eff%: <span class="actualEff" [ngClass]="{'heartbeat': showHeartbeat}">{{ actualEfficiency }}%</span></p>
+      <p class="eff">Variance: <span class="effValue">{{ actualEfficiency-planEfficiency }}%</span></p>
+    </mat-card> -->
+
+    <mat-card class="incentive-card">
+      <h2>Incentive Earned</h2>
+      <p class="inc">Last Day: <span style="color: #ffffff;"><span style="font-size: 70px;color: #fff;">LKR</span><span style="font-size: 140px;">{{ lastDayIncentiveFloat(lastDayIncentiveF) }}</span></span></p>
+      <p class="inc">Total: <span style="color: #fff901;"><span style="font-size: 70px;color: #fff;">LKR</span><span style="font-size: 220px;font-weight: bold;padding-left: 50px;" [ngClass]="{'heartbeat': showHeartbeat}">{{ totalIncentiveFloat(totalIncentiveF) }}</span></span></p>
+    </mat-card> 
+  </div>
+</div>
+

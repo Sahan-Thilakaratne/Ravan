@@ -1,0 +1,245 @@
+<app-main-loading [visible]="isLoaded"></app-main-loading>
+<div class="container" fxLayout="row" fxLayoutAlign="center none" *ngIf="!isLoaded">
+  <div fxFlex="95%" #inputContainer>
+    <mat-card class="Mat">
+      <mat-card-content>
+        <h2 id="table-heading">RFID Generate</h2>
+        <h3 id="table-sub-heading">Pending Cut Layers</h3>
+        <br />
+
+        <div class="divider"></div>
+        <div class="tbl-row-header"></div>
+        <!-- Display Angular Material Table -->
+        <!-- <mat-table mat-table [dataSource]="dataSource" matSort style="text-align: center !important;" [ngClass]="{'table-small': isMobile}"> -->
+        <mat-table
+          mat-table
+          [dataSource]="dataSource"
+          matSort
+          style="width: 100%"
+          class="table-wrapper"
+        >
+          <!-- checkbox -->
+          <ng-container matColumnDef="Select">
+            <th class="Alexandria-medium" mat-header-cell *matHeaderCellDef>
+              <button
+                class="select-all-btn"
+                mat-stroked-button
+                color="primary"
+                (click)="selectAll($event)"
+              >
+                {{ selectButtonTxt }}
+              </button>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              <mat-checkbox
+                [checked]="element.isChecked"
+                (change)="updateCheckedStatus($event, element)"
+              ></mat-checkbox>
+            </td>
+          </ng-container>
+
+          <!-- Cut Number -->
+          <ng-container matColumnDef="Cut Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Cut No</mat-label>
+                <input
+                  appOskInput
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cCutNo"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cCutNo }}
+            </td>
+          </ng-container>
+
+          <!-- Lot Number -->
+          <ng-container matColumnDef="Lot Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Lot No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.CutLot"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.CutLot }}
+            </td>
+          </ng-container>
+
+          <!-- Bundle Number -->
+          <ng-container matColumnDef="Bundle Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">No of Bundle</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.NoOfBundles"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.NoOfBundles }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Date -->
+          <ng-container matColumnDef="Cut Date">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Cut Date</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.dCutdate"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.dCutdate }}
+            </td>
+          </ng-container>
+
+          <!-- Style Number -->
+          <ng-container matColumnDef="Style Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Style No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cStyleNumber"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cStyleNumber }}
+            </td>
+          </ng-container>
+
+          <!-- Tracking Number -->
+          <ng-container matColumnDef="Tracking Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Tracking No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cTrackingNumber"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cTrackingNumber }}
+            </td>
+          </ng-container>
+
+          <!-- Lay Number -->
+          <ng-container matColumnDef="Lay Number">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Lay No</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cLayNo"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cLayNo }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Factory -->
+          <ng-container matColumnDef="Cut Factory">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Cut Factory</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cCutFty"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cCutFty }}
+            </td>
+          </ng-container>
+
+          <!-- Cut Year -->
+          <ng-container matColumnDef="Cut Year">
+            <th class="Alexandria-bold" mat-header-cell *matHeaderCellDef>
+              <mat-form-field class="mat-field" appearance="outline">
+                <mat-label class="label-hint">Cut Year</mat-label>
+                <input
+                  type="text"
+                  matInput
+                  placeholder="Filter"
+                  [(ngModel)]="filterValues.cYear"
+                  (ngModelChange)="applyFilter()"
+                />
+                <img src="assets/images/filter.png" style="margin-left: 5px;" height="15" width="15" matSuffix>
+              </mat-form-field>
+            </th>
+            <td class="table-cell" mat-cell *matCellDef="let element">
+              {{ element.cYear }}
+            </td>
+          </ng-container>
+
+          <!-- Table rows are defined here -->
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: displayedColumns"
+            (click)="onRowClick(row)"
+          ></tr>
+        </mat-table>
+
+        <div class="generate-button-box">
+          <button
+            class="generate-button"
+            mat-stroked-button
+            color="primary"
+            (click)="postBundles()"
+          >
+            Generate
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

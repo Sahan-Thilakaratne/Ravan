@@ -1,0 +1,203 @@
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#table-heading {
+    color: black;
+    /* font-family: 'Alexandria', 'sans-seif'; */
+}
+
+.divider {
+    margin-top: 40px;
+    margin-bottom: 10px;
+}
+
+::ng-deep .mat-row {
+    background-color: rgb(235, 253, 251);
+    color: rgb(31, 167, 148);
+}
+
+::ng-deep .mat-cell {
+    color: #333;
+    font-size: 12px;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-label {
+    color: rgb(21, 138, 122) !important;
+    margin-left: -10px;
+    font-size: 12px;
+}
+
+::ng-deep .mat-form-field.mat-focused .mat-form-field-outline {
+    color: rgb(21, 138, 122) !important;
+}
+
+::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline {
+    color: rgb(31, 167, 148);
+}
+
+::ng-deep .mat-form-field-label {
+    color: rgb(31, 167, 148);
+}
+
+::ng-deep .mat-form-field {
+    color: rgb(31, 167, 148);
+    font-size: 10px;
+}
+
+::ng-deep .mat-select-arrow {
+    color: rgb(31, 167, 148);
+}
+
+.add {
+    width: 60px;
+    height: 45px;
+    margin: -40px;
+}
+
+
+.forminput {
+    display: block;
+    text-align: left;
+    width: 50%;
+}
+
+option {
+    color: rgb(31, 167, 148);
+
+}
+
+button {
+    margin-right: 20px;
+    width: 70px;
+    height: 90%;
+    text-align: center;
+
+}
+
+.add-button {
+    background-color: rgb(31, 167, 148);
+    padding-left: 10px;
+    padding-right: 10px;
+    width: 30px;
+}
+
+.cancel-button {
+    background-color: rgb(150, 148, 148);
+    color: aliceblue;
+    font-size: 12px;
+}
+
+.button-field {
+    display: flex;
+    align-items: center;
+    overflow: auto;
+    margin-left: 20%;
+}
+
+.label-add {
+    padding: 20px;
+    margin-left: 50px;
+    align-items: center;
+    color: rgb(31, 167, 148);
+    padding-top: 10px;
+    padding-right: 20px;
+    font-size: 12px;
+}
+
+.label-hint {
+    padding-left: 10px;
+    margin-left: 10px;
+
+}
+
+.mat-field {
+    text-align: center;
+    width: 150px;
+    padding: 2px;
+}
+
+mat-label {
+    padding-left: 5px;
+}
+
+.Alexandria-bold {
+    /* font-family: "Alexandria", sans-serif; */
+    font-weight: 700;
+    font-size: 12px;
+    background-color: white;
+    font-style: normal;
+    padding-top: 15px;
+    width: 0px;
+}
+
+tr:hover {
+    background-color: rgb(116, 206, 194);
+    cursor: pointer;
+}
+
+.table-cell {
+    align-content: center;
+    justify-content: center;
+    text-align: center;
+    height: 80px !important;
+    /*set fixed size for row width*/
+}
+
+.table-cell-group {
+    align-content: center;
+    justify-content: center;
+    text-align: left;
+    margin-left: 10px;
+    height: 80px !important;
+}
+
+/* small devices */
+@media screen and (min-width: 576px) and (max-width: 767px) {
+
+    .custom-text-field input,
+    .custom-text-field mat-select {
+        border: 1px solid rgb(31, 167, 148);
+        transition: border-color 0.3s ease;
+        height: 40px;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 15px;
+        width: 200px;
+
+    }
+}
+
+/* medium devices */
+@media screen and (min-width: 768px) and (max-width: 991px) {
+
+    .custom-text-field input,
+    .custom-text-field mat-select {
+        border: 1px solid rgb(31, 167, 148);
+        transition: border-color 0.3s ease;
+        height: 40px;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 15px;
+        width: 200px;
+
+    }
+}
+
+/* large devices */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+
+    .custom-text-field input,
+    .custom-text-field mat-select {
+        border: 1px solid rgb(31, 167, 148);
+        transition: border-color 0.3s ease;
+        height: 40px;
+        border-radius: 5px;
+        text-align: left;
+        font-size: 15px;
+        width: 200px;
+
+    }
+}

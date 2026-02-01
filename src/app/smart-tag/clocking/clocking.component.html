@@ -1,0 +1,143 @@
+<!-- my-component.component.html -->
+<div class="clocking-screen-container ">
+  <div class="clocking-screen-header">
+    <!-- Clock Icon -->
+
+    <!-- Clocking Screen Header with Line -->
+    
+      <mat-card-header>
+        <mat-card-title>Clocking Screen</mat-card-title>
+        <mat-card-subtitle class="subtitle">
+          <span class="subtitle-item">Line: {{ section }} &nbsp;</span>
+          <span class="separator">|</span>
+          <span class="subtitle-item">Terminal: {{ terminalId }}  &nbsp;</span>
+          <span class="separator">|</span>
+          <span class="subtitle-item">Factory: {{ factoryCode }} &nbsp;</span>
+        </mat-card-subtitle>
+        <div>
+          <button mat-raised-button class="off-stand-lg-btn" (click)="ofStandardLogin()">Off Standard Login <mat-icon>login</mat-icon></button>
+        </div>
+      </mat-card-header>
+
+    <!-- Number of Employees and Current Time -->
+    <div class="no-of-employee-time">
+      <div class="no-of-employee">
+        <p>No of Employees: {{ numberOfEmployees }}</p>
+      </div>
+      <div class="current-time">
+        <p>{{ currentTime }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transaction Information -->
+  <div class="transaction-info">
+    <h2 id="table-sub-heading">Last Transaction Info</h2>
+    <!-- Employee Details -->
+    <div class="info-pair">
+      <div class="label">Emp ID</div>
+      <div class="colon">:</div>
+      <div class="value">
+        <span>{{ empId }}</span>
+      </div>
+    </div>
+    <div class="info-pair">
+      <div class="label">Emp Name</div>
+      <div class="colon">:</div>
+      <div class="value">
+        <span>{{ empName }}</span>
+      </div>
+    </div>
+    <div class="info-pair">
+      <div class="label">Status</div>
+      <div class="colon">:</div>
+      <div class="value">
+        <span>{{ status }}</span>
+        <span class="time-spacing">{{ time }}</span>
+      </div>
+    </div>
+    <br />
+    <div class="info-pair">
+      <div class="label">
+        <div class="rfid-label">RFID</div>
+      </div>
+      <div class="colon">:</div>
+      <div class="value">
+        <input
+          id="rfidInput"
+          type="text"
+          value="{{ empRfid }}"
+          class="green-border-on-focus border-color"
+          disabled
+        />
+      </div>
+    </div>
+
+    <!-- <p>Time: <span>{{ time }}</span></p> -->
+    <!-- RFID Container -->
+    <div class="rfid-container">
+      <!-- <label for="rfidInput">RFID:</label>
+      <input
+        id="rfidInput"
+        type="text"
+        value="{{ empRfid }}"
+        class="green-border-on-focus"
+        disabled
+      /> -->
+      <input
+        #rfidInput
+        type="text"
+        id="rfid-number"
+        value="{{ rfidNumber }}"
+        (keyup)="onChangeRFID($event)"
+        class="custom-input"
+        placeholder=""
+        (keydown.enter)="checkTransfer()"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="emp-table">
+    <div fxFlex="95%">
+      <mat-card class="Mat">
+        <mat-card-content>
+          <!-- Angular Material Table -->
+          <table
+            mat-table
+            [dataSource]="dataSource"
+            style="width: 100%"
+            class="mat-elevation-z0"
+          >
+            <!-- Define columns -->
+            <!-- Employee ID Column -->
+            <ng-container matColumnDef="empId">
+              <th mat-header-cell *matHeaderCellDef>EMP ID</th>
+              <td class="table-cell" mat-cell *matCellDef="let element">
+                {{ element.empId }}
+              </td>
+            </ng-container>
+            <!-- Employee Name Column -->
+            <ng-container matColumnDef="empName">
+              <th mat-header-cell *matHeaderCellDef>EMP NAME</th>
+              <td class="table-cell" mat-cell *matCellDef="let element">
+                {{ element.empName }}
+              </td>
+            </ng-container>
+            <!-- Clocked In Time Column -->
+            <ng-container matColumnDef="clockedInTime">
+              <th mat-header-cell *matHeaderCellDef>CLOCKED IN</th>
+              <td class="table-cell" mat-cell *matCellDef="let element">
+                {{ element.clockedInTime }}
+              </td>
+            </ng-container>
+            <!-- Define table rows -->
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
